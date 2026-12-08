@@ -9,6 +9,7 @@ es:
       title: "Liga"
       current-ranking: "Ranking Actual"
       leaderboard: "Tabla de Posiciones"
+      car-usage: "Uso de Coches"
       point-system: "Sistema de Puntos"
       teams: "Equipos"
       tournaments: "Torneos"
@@ -580,6 +581,29 @@ es:
       2_html: "Estos lineamientos fueron fuertemente basados en los <a href='https://github.com/logos' target='_blank'>lineamientos de uso de logos de GitHub</a>."
   #Seasons page
   seasons:
+    car-usage:
+      page-title: "Re-Volt America - Uso de Coches de %{season}"
+      title: "Uso de Coches"
+      description: "Cuántas veces se usó cada coche en esta temporada. Haz clic en una barra para encontrar el coche en la tabla."
+      button: "Uso de Coches"
+      all-classes: "Todas las clases"
+      filters:
+        from-date: "Desde"
+        to-date: "Hasta"
+        apply: "Aplicar fechas"
+        reset: "Quitar fechas"
+      car-count:
+        one: "1 coche"
+        other: "%{count} coches"
+      table:
+        car: "Coche"
+        class: "Clase"
+        times-used: "Veces usado"
+        share: "Porcentaje"
+      unit:
+        one: "vez usado"
+        other: "veces usado"
+      empty: "No hay datos de uso de coches para la clase y las fechas seleccionadas."
     meta:
       index:
         page-title: "Re-Volt America - Seasons"

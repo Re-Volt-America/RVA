@@ -9,6 +9,7 @@ ko:
       title: "리그"
       current-ranking: "현재 순위"
       leaderboard: "순위표"
+      car-usage: "차량 사용 현황"
       point-system: "포인트 시스템"
       teams: "팀"
       tournaments: "토너먼트"
@@ -578,6 +579,29 @@ ko:
       2_html: "이 지침은 <a href='https://github.com/logos' target='_blank'>GitHub의 로고 및 사용 지침</a>에 큰 기본이 되었습니다."
   #Seasons page
   seasons:
+    car-usage:
+      page-title: "Re-Volt America - %{season} 차량 사용 현황"
+      title: "차량 사용 현황"
+      description: "이번 시즌 각 차량이 사용된 횟수입니다. 막대를 클릭하면 표에서 해당 차량을 찾을 수 있습니다."
+      button: "차량 사용 현황"
+      all-classes: "모든 클래스"
+      filters:
+        from-date: "시작일"
+        to-date: "종료일"
+        apply: "날짜 적용"
+        reset: "날짜 초기화"
+      car-count:
+        one: "차량 1대"
+        other: "차량 %{count}대"
+      table:
+        car: "차량"
+        class: "클래스"
+        times-used: "사용 횟수"
+        share: "비율"
+      unit:
+        one: "회 사용"
+        other: "회 사용"
+      empty: "선택한 클래스와 날짜에 대한 차량 사용 데이터가 없습니다."
     meta:
       index:
         page-title: "Re-Volt America - Seasons"

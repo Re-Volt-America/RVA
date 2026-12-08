@@ -1,0 +1,88 @@
+- content_for :title, t("seasons.car-usage.page-title", :season => @season.name)
+- meta :title, t("seasons.car-usage.page-title", :season => @season.name)
+- meta :description, t("seasons.car-usage.description")
+
+- filters = @season_stats_filters
+- all_classes = filters[:car_category].nil?
+- date_params = { :from_date => filters[:from_date_value].presence, :to_date => filters[:to_date_value].presence }.compact
+- selected_class_label = all_classes ? t("seasons.car-usage.all-classes") : localized_category_name(filters[:car_category])
+
+%h2.mt-4.text-center
+  = title_with_season(t("seasons.car-usage.title"), @season)
+
+= render :partial => "application/subnav", :locals => { :season => @season, :rankings => @season.rankings }
+
+#car-usage
+  %p.car-usage-lead= t("seasons.car-usage.description")
+
+  -# One click per class. 
+  %ul.nav.nav-pills.car-class-pills.mb-3
+    %li.nav-item
+      = link_to t("seasons.car-usage.all-classes"), car_usage_season_path(@season, date_params.merge(:car_category => "")), :class => "nav-link #{'active' if all_classes}"
+    - @season_car_category_options.each do |label, value|
+      %li.nav-item
+        = link_to label, car_usage_season_path(@season, date_params.merge(:car_category => value)), :class => "nav-link #{'active' if filters[:car_category] == value}"
+
+  = form_with :url => car_usage_season_path(@season), :method => :get, :local => true, :class => "mb-4" do
+    = hidden_field_tag :car_category, filters[:car_category_value], :id => nil
+    - if params[:locale].present?
+      = hidden_field_tag :locale, params[:locale], :id => nil
+    .form-row.align-items-end
+      .col-6.col-md-3.mb-2
+        %label.filter-label{:for => "from_date"}= t("seasons.car-usage.filters.from-date")
+        = date_field_tag :from_date, filters[:from_date_value], :class => "form-control"
+      .col-6.col-md-3.mb-2
+        %label.filter-label{:for => "to_date"}= t("seasons.car-usage.filters.to-date")
+        = date_field_tag :to_date, filters[:to_date_value], :class => "form-control"
+      .col-12.col-md-6.mb-2
+        = submit_tag t("seasons.car-usage.filters.apply"), :name => nil, :class => "btn mr-2"
+        - if date_params.any?
+          = link_to t("seasons.car-usage.filters.reset"), car_usage_season_path(@season, :car_category => filters[:car_category_value]), :class => "btn"
+
+  .card.car-usage-card{:data => { :controller => "car-usage-chart", :"car-usage-chart-chart-id-value" => CarUsageHelper::CAR_USAGE_CHART_ID, :"car-usage-chart-unit-one-value" => t("seasons.car-usage.unit.one"), :"car-usage-chart-unit-other-value" => t("seasons.car-usage.unit.other") }}
+    .card-body
+      .d-flex.justify-content-between.align-items-start.mb-3
+        %h4.card-title.mb-0
+          %i.fa.fa-car.mr-1{:"aria-hidden" => "true"}
+          = selected_class_label
+        - if @season_car_usage.present?
+          %span.count-pill= t("seasons.car-usage.car-count", :count => @season_car_usage.size)
+
+      - if @season_car_usage.present?
+        .car-usage-chart{:style => "height: #{car_usage_chart_height(@season_car_usage)}px;"}
+          = car_usage_chart @season_car_usage, :x_title => t("seasons.car-usage.table.times-used")
+
+        .table-responsive.mt-4
+          %table.table.table-sm.car-usage-table.mb-0
+            %thead
+              %tr
+                %th{:style => "width: 3rem;"} #
+                %th{:style => "width: 5rem;"}
+                %th= t("seasons.car-usage.table.car")
+                - if all_classes
+                  %th= t("seasons.car-usage.table.class")
+                %th.text-right= t("seasons.car-usage.table.times-used")
+                %th.text-right= t("seasons.car-usage.table.share")
+            %tbody
+              - @season_car_usage.each_with_index do |(car_name, uses), index|
+                - car = @season_cars_by_name[car_name.downcase]
+                - row_data = { :"car-usage-chart-target" => "row", :car => car_name }
+                - if car
+                  - row_data[:action] = "click->car-usage-chart#openCar"
+                  - row_data[:"car-path"] = car_path(car)
+                %tr{:data => row_data}
+                  %td.usage-rank= index + 1
+                  %td.car-box
+                    - if car
+                      = image_tag car.thumbnail_url, :alt => car_name, :class => "car-box-img", :loading => "lazy"
+                  %td.car-name
+                    - if car
+                      = link_to car_name, car_path(car)
+                    - else
+                      = car_name
+                  - if all_classes
+                    %td= car ? localized_category_name(car.category) : "-"
+                  %td.text-right= uses
+                  %td.text-right= number_to_percentage(car_usage_share(uses, @season_car_usage_total), :precision => 1)
+      - else
+        %p.empty-note.mb-0= t("seasons.car-usage.empty")

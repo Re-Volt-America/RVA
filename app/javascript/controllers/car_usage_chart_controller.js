@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Adds interactivity to the season car-usage bar chart on the admin stats page.
+// Adds interactivity to the season car-usage bar chart on the public season car usage page and the admin stats page.
 //
 //   - Hover highlighting is declared in the view (Chart.js `hoverBackgroundColor`
 //     on the dataset), so it works without any JS here.
@@ -12,7 +12,13 @@ import { Controller } from "@hotwired/stimulus"
 // until the instance exists rather than assuming it is ready on connect().
 export default class extends Controller {
   static targets = ["row"]
-  static values = { chartId: String }
+  // unitOne / unitOther: tooltip unit after the number ("1 time used", "3 times used"). The public season page
+  // passes translated text; the admin page keeps these English defaults.
+  static values = {
+    chartId: String,
+    unitOne: { type: String, default: "time used" },
+    unitOther: { type: String, default: "times used" }
+  }
 
   connect() {
     this.attempts = 0
@@ -93,7 +99,7 @@ export default class extends Controller {
     tooltip.callbacks = tooltip.callbacks || {}
     tooltip.callbacks.label = (context) => {
       const value = context.parsed.x
-      return `${value} ${value === 1 ? "time" : "times"} used`
+      return `${value} ${value === 1 ? this.unitOneValue : this.unitOtherValue}`
     }
     chart.options.plugins.tooltip = tooltip
 

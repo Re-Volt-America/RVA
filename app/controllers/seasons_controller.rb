@@ -1,7 +1,9 @@
 class SeasonsController < ApplicationController
-  before_action :authenticate_user!, :except => [:index, :show]
-  before_action :authenticate_admin, :except => [:index, :show]
-  before_action :set_season, :only => [:show, :edit, :update, :destroy]
+  include SeasonCarUsage
+
+  before_action :authenticate_user!, :except => [:index, :show, :car_usage]
+  before_action :authenticate_admin, :except => [:index, :show, :car_usage]
+  before_action :set_season, :only => [:show, :car_usage, :edit, :update, :destroy]
 
   respond_to :html, :json
 
@@ -25,6 +27,18 @@ class SeasonsController < ApplicationController
     respond_with @season do |format|
       format.json { render :layout => false }
     end
+  end
+
+  # GET /seasons/1/car_usage
+  #
+  # Public version of the admin "Season Car Usage" page: how many times each car was raced in the season, so
+  # everyone can see which cars are popular and which ones could be removed for the next season.
+  def car_usage
+    @season_stats_filters = season_stats_filter_params(:default_category => SYS::CATEGORY::ROOKIE)
+    @season_car_category_options = SYS::CATEGORY::RVGL_NUMBERS_MAP.values.map { |value| [localized_category_name(value), value] }
+    @season_cars_by_name = season_cars_by_name(@season)
+    @season_car_usage = cached_season_car_usage(@season, @season_stats_filters)
+    @season_car_usage_total = @season_car_usage.values.sum
   end
 
   # GET /seasons/new

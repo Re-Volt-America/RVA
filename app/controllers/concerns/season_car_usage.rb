@@ -1,8 +1,6 @@
-# Builds the "car usage in a season" breakdown used by the season stats pages.
-#
-# This logic used to be duplicated verbatim between Admin::SeasonsController and
-# SeasonsController. It now lives here in one place so both (and any future
-# controller) can share it by simply `include SeasonCarUsage`.
+# Builds the "car usage in a season" breakdown used by the admin stats page
+# (Admin::SeasonsController#stats) and the public season page
+# (SeasonsController#car_usage). Both share it by simply `include SeasonCarUsage`.
 #
 # All methods are private instance methods on the including controller and read
 # the request `params` for the filter values, so nothing needs to be passed in.
@@ -31,6 +29,28 @@ module SeasonCarUsage
     end
 
     usage.sort_by { |_, count| -count }.to_h
+  end
+
+  # Same as build_season_car_usage, but cached, for the public season page. Counting walks every race of every
+  # session in the season, so we don't want to redo it on every page view. The cache key includes how many
+  # sessions and cars the season has and when they last changed, so an upload, edit or delete shows up on the
+  # very next request instead of when the cache expires.
+  def cached_season_car_usage(season, filters)
+    Rails.cache.fetch(season_car_usage_cache_key(season, filters), :expires_in => 1.day) do
+      build_season_car_usage(season, filters)
+    end
+  end
+
+  def season_car_usage_cache_key(season, filters)
+    sessions = Session.where(:ranking_id.in => season.rankings.pluck(:id))
+    cars = season.cars
+
+    [
+      'season_car_usage', season.id.to_s,
+      filters[:from_date]&.iso8601, filters[:to_date]&.iso8601, filters[:car_category],
+      sessions.count, sessions.max(:updated_at)&.to_i,
+      cars.count, cars.max(:updated_at)&.to_i
+    ]
   end
 
   # Maps a season's cars by their (downcased) name so a usage entry, which is

@@ -37,6 +37,10 @@
             %a.dropdown-item{:href => stats_path}
               %i.fa.fa-line-chart{:"aria-hidden" => "true"}
               = t("nav.league.leaderboard")
+            - if current_season
+              %a.dropdown-item{:href => car_usage_season_path(current_season)}
+                %i.fa.fa-car{:"aria-hidden" => "true"}
+                = t("nav.league.car-usage")
             %a.dropdown-item{:href => points_path}
               %i.fa.fa-list-ol{:"aria-hidden" => "true"}
               = t('nav.league.point-system')
