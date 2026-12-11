@@ -1,0 +1,189 @@
+// Season car usage: chart + table. Shared by the public season page (#car-usage, seasons/car_usage) and the
+// Administration Panel (#admin-panel, admin/seasons/stats), which @include the mixin below. Imported before
+// admin.scss in application.scss so the mixin exists when admin.scss uses it.
+
+@mixin car-usage-chart-and-table {
+  .car-class-title {
+    color: #ffd966;
+    font-family: "NissanOpti", serif;
+    font-size: 15px;
+    letter-spacing: .02em;
+    margin-top: .25rem;
+  }
+
+  .car-usage-hint {
+    color: #a49fa2;
+    font-size: 13px;
+  }
+
+  // A position:relative parent with an explicit height is the container
+  // Chart.js's responsive mode needs. The canvas itself is left alone so
+  // Chart.js can size it on resize (forcing it via CSS makes the chart blank
+  // out on resize and only recover on a full reload).
+  .car-usage-chart {
+    position: relative;
+    height: 520px;
+    background-color: #161616;
+    border: 1px solid #2b2b2b;
+    padding: 12px 14px;
+
+    // Chartkick's own wrapper (height: 100%) fills the sized container above.
+    > div {
+      height: 100%;
+    }
+  }
+
+  .car-usage-table {
+    .usage-rank {
+      color: #6b6669;
+      font-family: "NissanOpti", serif;
+    }
+
+    // Carbox thumbnail pulled from the cars repo.
+    .car-box {
+      padding-top: .25rem;
+      padding-bottom: .25rem;
+    }
+
+    .car-box-img {
+      height: 30px;
+      width: auto;
+      border: 1px solid #3a3a3a;
+      border-radius: 2px;
+      background-color: #000;
+    }
+
+    tbody tr {
+      transition: background-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    // Rows that resolve to a car link to its page, so signal they're clickable.
+    tbody tr[data-car-path] {
+      cursor: pointer;
+    }
+
+    // Applied by the car-usage-chart Stimulus controller when its bar is
+    // clicked. Gold accent ties the row back to the (yellow) bar colour.
+    tbody tr.car-usage-row--active {
+      background-color: #2a2512 !important;
+      box-shadow: inset 3px 0 0 #ffd966;
+      animation: carUsageRowPulse .9s ease-out;
+
+      .usage-rank {
+        color: #ffd966;
+      }
+    }
+  }
+}
+
+// Public season page. Same palette as the Leaderboard (#stats-table) and the admin panel.
+#car-usage {
+  @include car-usage-chart-and-table;
+
+  .car-usage-lead {
+    color: #a49fa2;
+    text-align: center;
+  }
+
+  // Class selector: outlined like the site's .btn, gold when selected.
+  .car-class-pills {
+    flex-wrap: wrap;
+    gap: .4rem;
+
+    .nav-link {
+      color: #beb8bc;
+      border: 1px solid #646464;
+      border-radius: 0;
+      padding: .3rem .8rem;
+
+      &:hover, &:focus {
+        color: #fff;
+        border-color: #fff;
+      }
+
+      &.active {
+        background-color: #ffd966;
+        border-color: #ffd966;
+        color: #000;
+      }
+    }
+  }
+
+  .filter-label {
+    display: block;
+    color: #a49fa2;
+    font-size: 13px;
+    margin-bottom: .2rem;
+  }
+
+  .card {
+    background-color: #000;
+    border: 1px solid #646464;
+    border-radius: 0;
+    color: #beb8bc;
+
+    .card-title {
+      color: #fff;
+      font-family: "NissanOpti", serif;
+    }
+  }
+
+  .count-pill {
+    background-color: #1a1a1a;
+    color: #ffd966;
+    border: 1px solid #646464;
+    padding: .15em .55em;
+    border-radius: .25em;
+    font-size: 85%;
+    white-space: nowrap;
+  }
+
+  .empty-note {
+    color: #6b6669;
+    font-style: italic;
+  }
+
+  table {
+    font-family: "Bahnschrift-Light", sans-serif;
+    background-color: #212121;
+    border: 1px solid #646464;
+    color: #beb8bc;
+
+    th {
+      background-color: #1a1a1a;
+      color: #ffd966;
+      border: 0;
+      height: 40px;
+      white-space: nowrap;
+    }
+
+    td {
+      border: 0;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-of-type(odd) {
+      background-color: #1d1d1d;
+    }
+
+    tbody tr:hover {
+      background-color: #161616;
+    }
+
+    a {
+      color: #fff;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Brief flash when a car-usage table row is focused by clicking its chart bar,
+// settling into the steady active-row colour. Declared at root because
+// @keyframes cannot be scoped inside a selector.
+@keyframes carUsageRowPulse {
+  0%   { background-color: #4a3f16; }
+  100% { background-color: #2a2512; }
+}

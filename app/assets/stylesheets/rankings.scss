@@ -46,3 +46,12 @@
     color: #c6c6c6;
   }
 }
+
+// Session pager and the Car Usage link on one row, with a gap after "Last".
+// gap (not a margin) so the link has no stray offset when there is only one page and no pager.
+.ranking-session-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

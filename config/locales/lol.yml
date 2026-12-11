@@ -9,6 +9,7 @@ lol:
       title: "LOL"
       current-ranking: "CURRUNT RANK"
       leaderboard: "Katbod"
+      car-usage: "Kaz Usin"
       point-system: "Pontz systm"
       teams: "Teamz"
       tournaments: "INVASION CUPS"
@@ -583,6 +584,29 @@ lol:
       2_html: "dis guidelinz wer haevely baesd on da githbu site logowos and usaeg thing <a href='https://github.com/logos' target='_blank'>her</a>"
   #Seasons page
   seasons:
+    car-usage:
+      page-title: "Re-Volt America - Kaz Usin ov %{season}"
+      title: "Kaz Usin"
+      description: "How meny tiemz each kar wuz raced dis seazon. Clic a bar 2 find teh kar in teh tabl."
+      button: "Kaz Usin"
+      all-classes: "All teh clasez"
+      filters:
+        from-date: "Frum"
+        to-date: "Til"
+        apply: "Do teh dates"
+        reset: "Forgetz dates"
+      car-count:
+        one: "1 kar"
+        other: "%{count} kaz"
+      table:
+        car: "Kar"
+        class: "Clas"
+        times-used: "Tiemz usd"
+        share: "Shair"
+      unit:
+        one: "tiem usd"
+        other: "tiemz usd"
+      empty: "No kar usin 4 dis clas an dates."
     meta:
       index:
         page-title: "rva - seesuhnz"

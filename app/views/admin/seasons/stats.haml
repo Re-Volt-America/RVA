@@ -32,7 +32,7 @@
             %i.fa.fa-download.mr-1
             Export to Excel
 
-    .row{:data => { :controller => "car-usage-chart", :"car-usage-chart-chart-id-value" => "season-car-usage-chart" }}
+    .row{:data => { :controller => "car-usage-chart", :"car-usage-chart-chart-id-value" => CarUsageHelper::CAR_USAGE_CHART_ID }}
       .col-12
         .card.mb-4
           .card-body
@@ -48,7 +48,7 @@
                 %span.count-pill= "#{@season_car_usage.size} cars"
             - if @season_car_usage.present?
               .car-usage-chart
-                = bar_chart @season_car_usage, id: "season-car-usage-chart", colors: ["#ffd966"], legend: false, height: "100%", horizontal: true, dataset: { hoverBackgroundColor: "#ffe89a", borderRadius: 3, borderSkipped: false, maxBarThickness: 26, categoryPercentage: 0.86, barPercentage: 0.9 }, library: { responsive: true, maintainAspectRatio: false, layout: { padding: { right: 16 } }, interaction: { mode: "nearest", axis: "y", intersect: false }, animation: { duration: 700, easing: "easeOutQuart" }, scales: { x: { beginAtZero: true, title: { display: true, text: "Times used", color: "#a49fa2", font: { family: "Bahnschrift-Light", size: 13 } }, ticks: { stepSize: 1, precision: 0, color: "#a49fa2", font: { family: "Bahnschrift-Light" } }, grid: { color: "#2b2b2b" }, border: { display: false } }, y: { ticks: { autoSkip: false, color: "#e8e4e6", font: { family: "Bahnschrift-Light" } }, grid: { display: false }, border: { display: false } } }, plugins: { tooltip: { backgroundColor: "#1a1a1a", borderColor: "#646464", borderWidth: 1, titleColor: "#ffd966", bodyColor: "#ffffff", padding: 10, cornerRadius: 3, displayColors: false } } }
+                = car_usage_chart @season_car_usage, :x_title => "Times used"
               .table-responsive.mt-4
                 %table.table.table-sm.car-usage-table.mb-0
                   %thead
