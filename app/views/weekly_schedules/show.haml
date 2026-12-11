@@ -57,6 +57,8 @@
         .day-footer{:data => { :html2canvas_ignore => true }}
           %button.btn.btn-sm.btn-outline-secondary{:id => "dl-png-#{@table_count}", :class => "btn-download"}
             = t('misc.download-as-png')
+          -# Race queue file for RVGL Coordinator (issue #204). A plain download, so Turbo must not follow it.
+          = link_to t('weekly-schedules.export-csv.button'), export_track_list_weekly_schedule_path(@weekly_schedule, @table_count, :format => :csv), :class => "btn btn-sm btn-outline-secondary btn-export-csv", :title => t('weekly-schedules.export-csv.hint'), :data => { :turbo => false }
 
         - start_date = start_date + 1.day
         - @table_count += 1

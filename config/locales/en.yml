@@ -1085,6 +1085,9 @@ en:
     multiplier: "Multiplier"
 
   weekly-schedules:
+    export-csv:
+      button: "Export as CSV"
+      hint: "Race queue file for RVGL Coordinator. Load it with the Import button of its Race Queue."
     title: "Weekly Schedules"
     singular: "Weekly Schedule"
     start-date: "Start Date"

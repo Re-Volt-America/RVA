@@ -928,6 +928,9 @@ it:
     kg: "Kg"
     multiplier: "Mutatore"
   weekly-schedules:
+    export-csv:
+      button: "Esporta come CSV"
+      hint: "Coda di gare per RVGL Coordinator. Caricala con il pulsante Import della sua Race Queue."
     title: "Weekly Schedules"
     singular: "Weekly Schedule"
     start-date: "Start Date"

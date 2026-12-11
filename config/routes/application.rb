@@ -89,7 +89,13 @@ RVA::Application.routes.draw do
     end
   end
 
-  resources :weekly_schedules
+  resources :weekly_schedules do
+    member do
+      # One day's tracklist as an RVGL Coordinator race queue CSV (issue #204). :index is the day, 0 = first day.
+      get 'track_lists/:index/export', :action => :export_track_list, :as => :export_track_list,
+                                       :constraints => { :index => /\d+/ }
+    end
+  end
 
   # On-site notifications (trophy awards, etc.)
   resources :notifications, :only => [:index] do

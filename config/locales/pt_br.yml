@@ -928,6 +928,9 @@ pt:
     kg: "Kg"
     multiplier: "Multiplicador"
   weekly-schedules:
+    export-csv:
+      button: "Exportar como CSV"
+      hint: "Fila de corridas para o RVGL Coordinator. Carregue-a com o botão Import da Race Queue."
     title: "Agendas semanais"
     singular: "Agenda Semanal"
     start-date: "Data de início"
