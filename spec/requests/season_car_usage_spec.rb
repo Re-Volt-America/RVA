@@ -87,4 +87,13 @@ RSpec.describe '/seasons/:id/car_usage', :type => :request do
 
     expect(response.body).to include(car_usage_season_path(season))
   end
+
+  it 'is linked from the ranking page next to the session pages' do
+    create_race_session(Date.new(2026, 7, 10), [create_car('Toyeca')])
+
+    get ranking_path(ranking)
+
+    expect(response).to be_successful
+    expect(response.body).to include(car_usage_season_path(season))
+  end
 end

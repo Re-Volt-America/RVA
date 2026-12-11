@@ -16,8 +16,11 @@
       %h5.text-center.mt-3
         = t("rankings.sessions.no-sessions")
     - else
-      .mb-3
+      .ranking-session-actions.mb-3
         = paginate @sessions
+        = link_to car_usage_season_path(@ranking.season), :class => "btn btn-sm" do
+          %i.fa.fa-car.mr-1{:"aria-hidden" => "true"}
+          = t("seasons.car-usage.button")
 
       .media-group
         - @sessions.each do |session|
