@@ -589,23 +589,27 @@ es-CL:
       description: "Cuántas veces se usó cada auto en esta temporada. Haz clic en una barra para encontrar el auto en la tabla."
       button: "Uso de Autos"
       all-classes: "Todas las clases"
+      card-title: "Uso de autos en %{season}"
+      class: "Clase: %{name}"
       filters:
+        season: "Temporada"
         from-date: "Desde"
         to-date: "Hasta"
-        apply: "Aplicar fechas"
-        reset: "Quitar fechas"
+        car-class: "Clase de auto"
+        apply: "Aplicar filtros"
+        reset: "Restablecer"
+        export: "Exportar a Excel"
       car-count:
         one: "1 auto"
         other: "%{count} autos"
       table:
+        box: "Imagen"
         car: "Auto"
-        class: "Clase"
         times-used: "Veces usado"
-        share: "Porcentaje"
       unit:
         one: "vez usado"
         other: "veces usado"
-      empty: "No hay datos de uso de autos para la clase y las fechas seleccionadas."
+      empty: "No hay datos de uso de autos para los filtros seleccionados."
     meta:
       index:
         page-title: "Re-Volt America - Temporadas"

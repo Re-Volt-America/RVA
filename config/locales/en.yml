@@ -626,23 +626,27 @@ en:
       description: "How many times each car was raced this season. Click a bar to find its car in the table."
       button: "Car Usage"
       all-classes: "All classes"
+      card-title: "Car usage in %{season}"
+      class: "Class: %{name}"
       filters:
+        season: "Season"
         from-date: "From date"
         to-date: "To date"
-        apply: "Apply dates"
-        reset: "Clear dates"
+        car-class: "Car class"
+        apply: "Apply filters"
+        reset: "Reset"
+        export: "Export to Excel"
       car-count:
         one: "1 car"
         other: "%{count} cars"
       table:
+        box: "Box"
         car: "Car"
-        class: "Class"
         times-used: "Times used"
-        share: "Share"
       unit:
         one: "time used"
         other: "times used"
-      empty: "No car usage data for the selected class and dates."
+      empty: "No car usage data available for the selected filters."
     meta:
       index:
         page-title: "Re-Volt America - Seasons"

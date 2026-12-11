@@ -77,37 +77,10 @@
 }
 
 // Public season page. Same palette as the Leaderboard (#stats-table) and the admin panel.
+// The page renders seasons/_car_usage_panel like the admin page does; these rules give it the same look as
+// #admin-panel without pulling in the rest of the admin styling.
 #car-usage {
   @include car-usage-chart-and-table;
-
-  .car-usage-lead {
-    color: #a49fa2;
-    text-align: center;
-  }
-
-  // Class selector: outlined like the site's .btn, gold when selected.
-  .car-class-pills {
-    flex-wrap: wrap;
-    gap: .4rem;
-
-    .nav-link {
-      color: #beb8bc;
-      border: 1px solid #646464;
-      border-radius: 0;
-      padding: .3rem .8rem;
-
-      &:hover, &:focus {
-        color: #fff;
-        border-color: #fff;
-      }
-
-      &.active {
-        background-color: #ffd966;
-        border-color: #ffd966;
-        color: #000;
-      }
-    }
-  }
 
   .filter-label {
     display: block;
@@ -134,7 +107,8 @@
     border: 1px solid #646464;
     padding: .15em .55em;
     border-radius: .25em;
-    font-size: 85%;
+    font-size: 65%;
+    vertical-align: middle;
     white-space: nowrap;
   }
 

@@ -64,17 +64,4 @@ module CarUsageHelper
                 }
               }
   end
-
-  # Chart height in pixels that gives every car a readable bar, so the "All classes" view (every car in the season)
-  # doesn't squash the labels together the way a fixed height would.
-  def car_usage_chart_height(usage)
-    [(usage.size * 30) + 70, 240].max
-  end
-
-  # Share of all counted uses, as a percentage with one decimal (e.g. 12.5).
-  def car_usage_share(uses, total)
-    return 0 if total.to_i.zero?
-
-    (uses * 100.0 / total).round(1)
-  end
 end

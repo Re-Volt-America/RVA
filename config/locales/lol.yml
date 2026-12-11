@@ -590,23 +590,27 @@ lol:
       description: "How meny tiemz each kar wuz raced dis seazon. Clic a bar 2 find teh kar in teh tabl."
       button: "Kaz Usin"
       all-classes: "All teh clasez"
+      card-title: "Kar usin in %{season}"
+      class: "Clas: %{name}"
       filters:
+        season: "Seazon"
         from-date: "Frum"
         to-date: "Til"
-        apply: "Do teh dates"
-        reset: "Forgetz dates"
+        car-class: "Kar clas"
+        apply: "Do teh filterz"
+        reset: "Start ovr"
+        export: "Expawt 2 Excel"
       car-count:
         one: "1 kar"
         other: "%{count} kaz"
       table:
+        box: "Box"
         car: "Kar"
-        class: "Clas"
         times-used: "Tiemz usd"
-        share: "Shair"
       unit:
         one: "tiem usd"
         other: "tiemz usd"
-      empty: "No kar usin 4 dis clas an dates."
+      empty: "No kar usin 4 dese filterz."
     meta:
       index:
         page-title: "rva - seesuhnz"

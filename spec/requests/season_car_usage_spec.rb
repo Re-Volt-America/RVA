@@ -96,4 +96,39 @@ RSpec.describe '/seasons/:id/car_usage', :type => :request do
     expect(response).to be_successful
     expect(response.body).to include(car_usage_season_path(season))
   end
+
+  it 'goes to the season picked in the Season dropdown, keeping the other filters' do
+    other = create(:season)
+
+    get car_usage_season_path(season, :season_id => other.id.to_s, :car_category => '1', :from_date => '2026-08-01')
+
+    location = URI.parse(response.location)
+    expect(response).to have_http_status(:redirect)
+    expect(location.path).to eq(URI.parse(car_usage_season_path(other)).path)
+    expect(Rack::Utils.parse_query(location.query)).to include('car_category' => '1', 'from_date' => '2026-08-01')
+    expect(Rack::Utils.parse_query(location.query)).not_to have_key('season_id')
+  end
+
+  it 'has the same filters as the admin page, but no Excel export' do
+    create_race_session(Date.new(2026, 7, 10), [create_car('Toyeca')])
+
+    get car_usage_season_path(season)
+
+    expect(response.body).to include('name="season_id"', 'name="car_category"',
+                                     I18n.t('seasons.car-usage.filters.apply'))
+    expect(response.body).not_to include(I18n.t('seasons.car-usage.filters.export'))
+  end
+
+  describe 'admin page (same panel)' do
+    it 'still shows the car usage with the Export to Excel button' do
+      create_race_session(Date.new(2026, 7, 10), [create_car('Toyeca')])
+      sign_in create(:user, :admin => true)
+
+      get admin_season_stats_path(:season_id => season.id)
+
+      expect(response).to be_successful
+      expect(response.body).to include('Toyeca', 'Export to Excel',
+                                       admin_season_stats_export_path(:season_id => season.id))
+    end
+  end
 end

@@ -1,0 +1,79 @@
+-# Season car usage: filters, chart and table. Shared by the public season page (seasons/car_usage) and the
+-# Administration Panel (admin/seasons/stats) so both always look the same; only the admin page passes export_url,
+-# which adds the "Export to Excel" button.
+-#
+-# Locals: form_url (where the filters submit), reset_url, export_url (optional).
+-# Reads the controller's @seasons, @season, @season_stats_filters, @season_car_category_options,
+-# @season_cars_by_name and @season_car_usage (see the SeasonCarUsage concern).
+- export_url = local_assigns[:export_url]
+- filters = @season_stats_filters
+- selected_class_label = @season_car_category_options.find { |_name, value| value == filters[:car_category] }&.first || t("seasons.car-usage.all-classes")
+
+= form_with :url => form_url, :method => :get, :local => true do
+  -# A GET form drops the query string of its action, so keep a guest's chosen language explicitly.
+  - if params[:locale].present?
+    = hidden_field_tag :locale, params[:locale], :id => nil
+  .form-row.mb-2
+    .col-md-4.mb-2
+      %label.filter-label{:for => "season_id"}= t("seasons.car-usage.filters.season")
+      = select_tag :season_id, options_from_collection_for_select(@seasons, :id, :name, @season&.id.to_s), :class => "form-control"
+    .col-md-3.mb-2
+      %label.filter-label{:for => "from_date"}= t("seasons.car-usage.filters.from-date")
+      = date_field_tag :from_date, filters[:from_date_value], :class => "form-control"
+    .col-md-3.mb-2
+      %label.filter-label{:for => "to_date"}= t("seasons.car-usage.filters.to-date")
+      = date_field_tag :to_date, filters[:to_date_value], :class => "form-control"
+    .col-md-2.mb-2
+      %label.filter-label{:for => "car_category"}= t("seasons.car-usage.filters.car-class")
+      = select_tag :car_category, options_for_select([[t("seasons.car-usage.all-classes"), ""]] + @season_car_category_options, filters[:car_category_value]), :class => "form-control"
+  .d-flex.align-items-center.flex-wrap.mb-4
+    = submit_tag t("seasons.car-usage.filters.apply"), :name => nil, :class => "btn btn-sm mr-2 mb-2"
+    = link_to t("seasons.car-usage.filters.reset"), reset_url, :class => "btn btn-sm mr-2 mb-2"
+    - if export_url && @season_car_usage.present?
+      = link_to export_url, :class => "btn btn-sm mb-2" do
+        %i.fa.fa-download.mr-1
+        = t("seasons.car-usage.filters.export")
+
+.row{:data => { :controller => "car-usage-chart", :"car-usage-chart-chart-id-value" => CarUsageHelper::CAR_USAGE_CHART_ID, :"car-usage-chart-unit-one-value" => t("seasons.car-usage.unit.one"), :"car-usage-chart-unit-other-value" => t("seasons.car-usage.unit.other") }}
+  .col-12
+    .card.mb-4
+      .card-body
+        .d-flex.justify-content-between.align-items-start.mb-2
+          %div
+            %h4.card-title.mb-0= t("seasons.car-usage.card-title", :season => @season&.name)
+            .car-class-title
+              %i.fa.fa-car.mr-1
+              = t("seasons.car-usage.class", :name => selected_class_label)
+          - if @season_car_usage.present?
+            %span.count-pill= t("seasons.car-usage.car-count", :count => @season_car_usage.size)
+        - if @season_car_usage.present?
+          .car-usage-chart
+            = car_usage_chart @season_car_usage, :x_title => t("seasons.car-usage.table.times-used")
+          .table-responsive.mt-4
+            %table.table.table-sm.car-usage-table.mb-0
+              %thead
+                %tr
+                  %th{:style => "width: 3rem;"} #
+                  %th{:style => "width: 5rem;"}= t("seasons.car-usage.table.box")
+                  %th= t("seasons.car-usage.table.car")
+                  %th.text-right= t("seasons.car-usage.table.times-used")
+              %tbody
+                - @season_car_usage.each_with_index do |(car_name, uses), index|
+                  - car = @season_cars_by_name[car_name.downcase]
+                  - row_data = { :"car-usage-chart-target" => "row", :car => car_name }
+                  - if car
+                    - row_data[:action] = "click->car-usage-chart#openCar"
+                    - row_data[:"car-path"] = car_path(car)
+                  %tr{:data => row_data}
+                    %td.usage-rank= index + 1
+                    %td.car-box
+                      - if car
+                        = image_tag car.thumbnail_url, :alt => car_name, :class => "car-box-img", :loading => "lazy"
+                    %td.car-name
+                      - if car
+                        = link_to car_name, car_path(car)
+                      - else
+                        = car_name
+                    %td.text-right= uses
+        - else
+          %p.empty-note.mb-0= t("seasons.car-usage.empty")

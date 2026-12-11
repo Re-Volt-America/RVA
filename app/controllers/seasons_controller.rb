@@ -34,11 +34,14 @@ class SeasonsController < ApplicationController
   # Public version of the admin "Season Car Usage" page: how many times each car was raced in the season, so
   # everyone can see which cars are popular and which ones could be removed for the next season.
   def car_usage
+    redirect_to_chosen_season
+    return if performed?
+
+    @seasons = Season.all.reverse
     @season_stats_filters = season_stats_filter_params(:default_category => SYS::CATEGORY::ROOKIE)
     @season_car_category_options = SYS::CATEGORY::RVGL_NUMBERS_MAP.values.map { |value| [localized_category_name(value), value] }
     @season_cars_by_name = season_cars_by_name(@season)
     @season_car_usage = cached_season_car_usage(@season, @season_stats_filters)
-    @season_car_usage_total = @season_car_usage.values.sum
   end
 
   # GET /seasons/new
@@ -125,6 +128,15 @@ class SeasonsController < ApplicationController
   end
 
   private
+
+  # The car usage filters submit to the current season's URL. When another season was picked in the Season dropdown,
+  # go to that season's page instead, keeping the other filters.
+  def redirect_to_chosen_season
+    chosen = Season.where(:id => params[:season_id]).first if params[:season_id].present?
+    return if chosen.nil? || chosen == @season
+
+    redirect_to car_usage_season_path(chosen, request.query_parameters.except('season_id'))
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_season
