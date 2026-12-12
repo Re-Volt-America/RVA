@@ -1030,6 +1030,9 @@ es:
     kg: "Kg"
     multiplier: "Multiplicador"
   weekly-schedules:
+    export-csv:
+      button: "Exportar como CSV"
+      hint: "Cola de carreras para RVGL Coordinator. Cárgala con el botón Import de su Race Queue."
     title: "Weekly Schedules"
     singular: "Weekly Schedule"
     start-date: "Start Date"
