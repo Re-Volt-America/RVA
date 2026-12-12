@@ -931,6 +931,9 @@ lol:
     kg: "Kg"
     multiplier: "markiplar"
   weekly-schedules:
+    export-csv:
+      button: "Expawt as CSV"
+      hint: "Race q 4 RVGL Coordinator. Lod it wif teh Import butn in ur Race Queue."
     title: "Weekely skejulez"
     singular: "Weekely skejule"
     start-date: "Starch daet"

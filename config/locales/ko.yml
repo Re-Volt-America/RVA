@@ -926,6 +926,9 @@ ko:
     kg: "Kg"
     multiplier: "배율"
   weekly-schedules:
+    export-csv:
+      button: "CSV로 내보내기"
+      hint: "RVGL Coordinator용 레이스 대기열 파일입니다. Race Queue의 Import 버튼으로 불러오세요."
     title: "주간 일정"
     singular: "주간 일정"
     start-date: "시작 날짜"

@@ -253,9 +253,13 @@
       border-top: 1px solid #404040;
       text-align: center;
 
-      .btn-download {
+      .btn-download, .btn-export-csv {
         font-size: 0.85rem;
         padding: 5px 10px;
+      }
+
+      .btn-export-csv {
+        margin-left: 6px;
       }
     }
   }

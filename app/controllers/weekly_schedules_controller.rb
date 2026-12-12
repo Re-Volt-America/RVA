@@ -1,7 +1,7 @@
 class WeeklySchedulesController < ApplicationController
-  before_action :authenticate_user!, :except => [:index, :show]
-  before_action :authenticate_staff, :except => [:index, :show]
-  before_action :set_weekly_schedule, :only => [:show, :edit, :update, :destroy]
+  before_action :authenticate_user!, :except => [:index, :show, :export_track_list]
+  before_action :authenticate_staff, :except => [:index, :show, :export_track_list]
+  before_action :set_weekly_schedule, :only => [:show, :export_track_list, :edit, :update, :destroy]
 
   respond_to :html, :json
 
@@ -25,6 +25,25 @@ class WeeklySchedulesController < ApplicationController
     respond_with @weekly_schedule do |format|
       format.json { render :layout => false }
     end
+  end
+
+  # GET /weekly_schedules/1/track_lists/0/export.csv
+  #
+  # One day's tracklist as a race queue file for RVGL Coordinator's "Import" button, so whoever hosts the session can
+  # load all its races at once (issue #204). Public, like the schedule itself.
+  def export_track_list
+    index = params[:index].to_i
+    track_list = @weekly_schedule.track_lists.to_a[index]
+    return head(:not_found) if track_list.nil?
+
+    export = CoordinatorQueueCsvService.new(track_list, @weekly_schedule.season)
+    csv = export.generate
+    if export.skipped.any?
+      Rails.logger.warn("Tracklist export #{@weekly_schedule.id}/#{index} left out tracks not in its season: " \
+                        "#{export.skipped.join(', ')}")
+    end
+
+    send_data csv, :filename => track_list_csv_filename(track_list, index), :type => 'text/csv'
   end
 
   # GET /weekly_schedules/new
@@ -84,6 +103,14 @@ class WeeklySchedulesController < ApplicationController
   # Use callbacks to share common setup or constraints between actions.
   def set_weekly_schedule
     @weekly_schedule = WeeklySchedule.find(params[:id])
+  end
+
+  # e.g. "rva-tracklist-2026-12-07-semi-pro.csv": the day it is played and its class.
+  def track_list_csv_filename(track_list, index)
+    day = @weekly_schedule.start_date && (@weekly_schedule.start_date + index.days)
+    category = track_list.category && SYS::RVA_CATEGORY_NAMES[track_list.category]
+    parts = ['rva-tracklist', day&.iso8601, category]
+    "#{parts.compact.join('-')}.csv"
   end
 
   # Only allow a list of trusted parameters through.
