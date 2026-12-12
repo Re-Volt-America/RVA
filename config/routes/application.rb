@@ -38,7 +38,11 @@ RVA::Application.routes.draw do
 
   resources :repositories
 
-  resources :seasons
+  resources :seasons do
+    member do
+      get :car_usage
+    end
+  end
   resources :rankings, :except => [:new, :edit]
   resources :tracks do
     collection do

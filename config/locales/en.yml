@@ -10,6 +10,7 @@ en:
       title: "League"
       current-ranking: "Current Ranking"
       leaderboard: "Leaderboard"
+      car-usage: "Car Usage"
       point-system: "Points System"
       teams: "Teams"
       tournaments: "Tournaments"
@@ -619,6 +620,33 @@ en:
 
   # Seasons page
   seasons:
+    car-usage:
+      page-title: "Re-Volt America - Car Usage of %{season}"
+      title: "Car Usage"
+      description: "How many times each car was raced this season. Click a bar to find its car in the table."
+      button: "Car Usage"
+      all-classes: "All classes"
+      card-title: "Car usage in %{season}"
+      class: "Class: %{name}"
+      filters:
+        season: "Season"
+        from-date: "From date"
+        to-date: "To date"
+        car-class: "Car class"
+        apply: "Apply filters"
+        reset: "Reset"
+        export: "Export to Excel"
+      car-count:
+        one: "1 car"
+        other: "%{count} cars"
+      table:
+        box: "Box"
+        car: "Car"
+        times-used: "Times used"
+      unit:
+        one: "time used"
+        other: "times used"
+      empty: "No car usage data available for the selected filters."
     meta:
       index:
         page-title: "Re-Volt America - Seasons"

@@ -10,6 +10,11 @@
     %a#singles-tab.nav-link.active{"aria-controls" => "singles", "aria-selected" => "true", "data-toggle" => "tab", href: "#singles", role: "tab"}= t("rankings.nav.singles")
   %li.nav-item
     %a#teams-tab.nav-link{"aria-controls" => "teams", "aria-selected" => "false", "data-toggle" => "tab", href: "#teams", role: "tab"}= t("rankings.nav.teams")
+  -# A plain link to its own page, not a tab: no data-toggle, so Bootstrap lets the browser follow it.
+  %li.nav-item
+    %a#car-usage-tab.nav-link{:href => car_usage_season_path(@season)}
+      %i.fa.fa-car.mr-1{:"aria-hidden" => "true"}
+      = t("seasons.car-usage.button")
 .tab-content
   #singles.tab-pane.fade.show.active{:"aria-labelledby" => "singles-tab", role: "tabpanel"}
     .table-responsive#singles-stats-table

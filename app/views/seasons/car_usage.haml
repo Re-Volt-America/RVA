@@ -1,0 +1,12 @@
+- content_for :title, t("seasons.car-usage.page-title", :season => @season.name)
+- meta :title, t("seasons.car-usage.page-title", :season => @season.name)
+- meta :description, t("seasons.car-usage.description")
+
+%h2.mt-4.text-center
+  = title_with_season(t("seasons.car-usage.title"), @season)
+
+= render :partial => "application/subnav", :locals => { :season => @season, :rankings => @season.rankings }
+
+-# Same filters, chart and table as the admin page (without its Excel export).
+#car-usage
+  = render "seasons/car_usage_panel", :form_url => car_usage_season_path(@season), :reset_url => car_usage_season_path(@season)
