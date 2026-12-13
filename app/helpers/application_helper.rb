@@ -35,7 +35,10 @@ module ApplicationHelper
     user&.organizer?
   end
 
-  # Sorts a collection of items that respond to #name, #rating_count and #average_rating (e.g. Track, Car).
+  # Sorts a collection of items that respond to #name, #display_rating and #average_rating (e.g. Track, Car).
+  # The rating sorts only rank items whose rating is shown (see #display_rating): items that show "Not Enough
+  # Votes" go last in both directions, so they never sort above an item with stars. Items that tie keep the
+  # order they came in.
   # @param collection [Enumerable]
   # @param sort [String, nil] one of "name_asc", "name_desc", "rating_asc", "rating_desc"; anything else
   #   (including nil) leaves the collection unchanged.
@@ -47,9 +50,9 @@ module ApplicationHelper
     when 'name_desc'
       collection.sort_by { |item| item.name.to_s.downcase }.reverse
     when 'rating_asc'
-      collection.sort_by { |item| [item.rating_count.zero? ? 1 : 0, item.average_rating || 0] }
+      stable_sort_by(collection) { |item| rating_sort_key(item, 1) }
     when 'rating_desc'
-      collection.sort_by { |item| [item.rating_count.zero? ? 1 : 0, -(item.average_rating || 0)] }
+      stable_sort_by(collection) { |item| rating_sort_key(item, -1) }
     else
       collection
     end
@@ -214,5 +217,19 @@ module ApplicationHelper
     green = (255 - green).to_s(16)
     blue = (255 - blue).to_s(16)
     ['#', *[red, green, blue].map { |c| c.rjust(2, '0') }].join
+  end
+
+  private
+
+  # Like sort_by, but items with equal keys keep the order they came in (Ruby's sort_by does not promise that).
+  def stable_sort_by(collection)
+    collection.each_with_index.sort_by { |item, index| [yield(item), index] }.map(&:first)
+  end
+
+  # @param direction [Integer] 1 for lowest first, -1 for highest first
+  def rating_sort_key(item, direction)
+    return [1, 0] if item.display_rating.nil?
+
+    [0, direction * item.average_rating]
   end
 end

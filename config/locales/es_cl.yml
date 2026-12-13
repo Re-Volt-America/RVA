@@ -1237,6 +1237,8 @@ es-CL:
       name-desc: "Nombre (Z-A)"
       rating-asc: "Valoración (más baja primero)"
       rating-desc: "Valoración (más alta primero)"
+      multiplier-desc: "Multiplicador (más alto primero)"
+      multiplier-asc: "Multiplicador (más bajo primero)"
   #Kaminari
   helpers:
     page_entries_info:

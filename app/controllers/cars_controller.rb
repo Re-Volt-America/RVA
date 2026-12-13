@@ -191,7 +191,7 @@ class CarsController < ApplicationController
                 sort_cars(cars_of_category(category, season))
               end
             end
-    @cars = sort_ratable_collection(@cars, params[:sort])
+    @cars = sort_category_cars(@cars, params[:sort])
 
     respond_with @cars do |format|
       format.json { render :layout => false }
@@ -200,6 +200,19 @@ class CarsController < ApplicationController
 
   def sort_cars(cars)
     cars.sort_by { |car| [car.multiplier, car.stock? ? 0 : 1, car.name] }
+  end
+
+  # The class pages offer the multiplier sorts on top of the shared name and rating ones. Cars with the same
+  # multiplier keep the default order from sort_cars.
+  def sort_category_cars(cars, sort)
+    case sort
+    when 'multiplier_asc'
+      stable_sort_by(cars, &:multiplier)
+    when 'multiplier_desc'
+      stable_sort_by(cars) { |car| -car.multiplier }
+    else
+      sort_ratable_collection(cars, sort)
+    end
   end
 
   # Use callbacks to share common setup or constraints between actions.

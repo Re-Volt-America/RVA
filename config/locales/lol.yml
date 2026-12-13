@@ -1238,6 +1238,8 @@ lol:
       name-desc: "nAEM (ZA)"
       rating-asc: "Ratin (bad firzt)"
       rating-desc: "Ratin (GOOD firszt)"
+      multiplier-desc: "markiplar (BIG firzt)"
+      multiplier-asc: "markiplar (smol firzt)"
   #Kaminari
   helpers:
     page_entries_info:

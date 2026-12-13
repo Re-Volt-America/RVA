@@ -22,7 +22,7 @@
     .col-12.text-right
       = form_tag(request.path, method: :get, class: "d-inline-block") do
         = hidden_field_tag :season, params[:season] if params[:season].present?
-        = render "application/sort_selector"
+        = render "application/sort_selector", :multiplier => true
 
   - if @cars.none?
     %h5.text-center

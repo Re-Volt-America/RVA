@@ -1244,11 +1244,13 @@ es:
     placeholder:
       search: "Buscar..."
     sort:
-      default: "Sort by"
-      name-asc: "Name (A-Z)"
-      name-desc: "Name (Z-A)"
-      rating-asc: "Rating (Lowest first)"
-      rating-desc: "Rating (Highest first)"
+      default: "Ordenar por"
+      name-asc: "Nombre (A-Z)"
+      name-desc: "Nombre (Z-A)"
+      rating-asc: "Valoración (más baja primero)"
+      rating-desc: "Valoración (más alta primero)"
+      multiplier-desc: "Multiplicador (más alto primero)"
+      multiplier-asc: "Multiplicador (más bajo primero)"
   #Kaminari
   helpers:
     page_entries_info:

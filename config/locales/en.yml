@@ -1397,6 +1397,8 @@ en:
       name-desc: "Name (Z-A)"
       rating-asc: "Rating (Lowest first)"
       rating-desc: "Rating (Highest first)"
+      multiplier-desc: "Multiplier (Highest first)"
+      multiplier-asc: "Multiplier (Lowest first)"
 
   # Kaminari
   helpers:
