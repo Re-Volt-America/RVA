@@ -34,7 +34,8 @@ module ORG
   NAME_SHORT = 'RVA'
   DESCRIPTION = 'The Website for the Re-Volt America Community'
   DOMAIN = 'rva.lat'
-  EMAIL = 'support@rva.lat'
+  EMAIL = 'contact@rva.lat'
+  MAILER_FROM = "RVA Contact <#{EMAIL}>"
   SMTP = ENV.fetch('MAILER_SMTP', nil)
   URL = 'https://rva.lat'
 
