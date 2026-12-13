@@ -1225,7 +1225,7 @@ ko:
     placeholder:
       search: "Search..."
     sort:
-      default: "정렬 기준"
+      label: "정렬 기준:"
       name-asc: "이름 (A-Z)"
       name-desc: "이름 (Z-A)"
       rating-asc: "평점 (낮은 순)"

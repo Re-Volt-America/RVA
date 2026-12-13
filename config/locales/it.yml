@@ -1230,7 +1230,7 @@ it:
     placeholder:
       search: "Cerca..."
     sort:
-      default: "Ordina per"
+      label: "Ordina per:"
       name-asc: "Nome (A-Z)"
       name-desc: "Nome (Z-A)"
       rating-asc: "Valutazione (prima la più bassa)"

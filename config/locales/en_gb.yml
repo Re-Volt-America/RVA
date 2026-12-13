@@ -1233,7 +1233,7 @@ en-GB:
     placeholder:
       search: "Search..."
     sort:
-      default: "Sort by"
+      label: "Sort by:"
       name-asc: "Name (A-Z)"
       name-desc: "Name (Z-A)"
       rating-asc: "Rating (Lowest first)"

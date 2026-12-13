@@ -1244,7 +1244,7 @@ es:
     placeholder:
       search: "Buscar..."
     sort:
-      default: "Ordenar por"
+      label: "Ordenar por:"
       name-asc: "Nombre (A-Z)"
       name-desc: "Nombre (Z-A)"
       rating-asc: "Valoración (más baja primero)"

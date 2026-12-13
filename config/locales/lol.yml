@@ -1233,7 +1233,7 @@ lol:
     placeholder:
       search: "Surch..."
     sort:
-      default: "Sort by"
+      label: "Sort by:"
       name-asc: "Naem (AZ)"
       name-desc: "nAEM (ZA)"
       rating-asc: "Ratin (bad firzt)"

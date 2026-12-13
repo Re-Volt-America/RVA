@@ -1,0 +1,8 @@
+-# The search filters the cards on the page as you type (see javascript/cars/index.js); the sort reloads the page sorted.
+.sticky-top.search-bar
+  .list-toolbar
+    %input#input.form-control.list-toolbar-search{placeholder: t("misc.placeholder.search"), type: "text"}/
+    = form_tag(request.path, method: :get, class: "list-toolbar-sort") do
+      = hidden_field_tag :season, params[:season] if params[:season].present?
+      = render "application/sort_selector", :multiplier => true, :default => "multiplier_asc"
+    = render :partial => "car_category_selector"

@@ -1230,7 +1230,7 @@ es-AR:
     placeholder:
       search: "Buscar..."
     sort:
-      default: "Ordenar por"
+      label: "Ordenar por:"
       name-asc: "Nombre (A-Z)"
       name-desc: "Nombre (Z-A)"
       rating-asc: "Calificación (Primero el más bajo)"
