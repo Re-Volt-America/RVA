@@ -1,0 +1,56 @@
+<%= ORG::NAME.upcase %>
+
+<%= t('.hero_alt', :date => @date).upcase %>
+==========================================
+
+<%= (@user ? t('.intro.greeting', :username => @user.username) : t('.intro.greeting_generic')) %>
+
+<%= strip_tags(t('.intro.starts_html', :date => @date)) %>
+
+<%= t('.timezones.title') %>
+  21:00 UTC-3  <%= t('.timezones.utc3') %>
+  19:00 UTC-5  <%= t('.timezones.utc5') %>
+  18:00 UTC-6  <%= t('.timezones.utc6') %>
+  16:00 UTC-8  <%= t('.timezones.utc8') %>
+
+<%= t('.cta_site') %>: <%= @links[:site] %>
+<%= t('.cta_schedule') %>: <%= @links[:schedule] %>
+
+
+<%= t('.join.title').upcase %>
+------------------------------------------
+<%= t('.join.subtitle') %>
+
+1. <%= t('.join.step1_title') %>
+   <%= strip_tags(t('.join.step1_html')) %>
+   <%= @links[:launcher] %>
+
+2. <%= t('.join.step2_title') %>
+   <%= strip_tags(t('.join.step2_html')) %>
+   <%= t('.join.step2_cta_cars') %>: <%= @links[:car_pack] %>
+   <%= t('.join.step2_cta_tracks') %>: <%= @links[:track_pack] %>
+
+3. <%= t('.join.step3_title') %>
+   <%= strip_tags(t('.join.step3_html')) %>
+   <%= @links[:discord] %>
+
+   #<%= t('.lobby.channel') %>  "<%= t('.lobby.message') %>"
+   <%= t('.lobby.caption') %> <%= @links[:faq] %>
+
+
+<%= t('.community.title').upcase %>
+------------------------------------------
+<%= t('.community.discord') %>: <%= @links[:discord] %>
+<%= t('.community.github') %>: <%= @links[:github] %>
+<%= t('.community.website') %>: <%= @links[:site] %>
+
+<%= t('.contact.title') %>
+<%= strip_tags(t('.contact.text_html', :email => ORG::EMAIL, :issues => @links[:issues], :crowdin => @links[:crowdin], :sponsor => @links[:sponsor])) %>
+<%= ORG::EMAIL %> · <%= @links[:issues] %>
+
+<%= t('.footer.see_you') %>
+
+--
+<%= t('.footer.reason') %>
+<%= t('.footer.unsubscribe') %>
+<%= t('.footer.copyright', :year => Date.current.year) %>

@@ -1,0 +1,248 @@
+<%
+  # Shared inline styles. Email clients ignore most <style> rules, so every
+  # element carries its own styling; the <style> block only adds mobile tweaks.
+  heading = "font-family:NissanOpti,'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#ffffff;"
+  body    = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;line-height:23px;color:#beb8bc;"
+  small   = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;color:#8f898d;"
+  btn_primary   = "display:inline-block;padding:13px 26px;background-color:#ffffff;border:1px solid #ffffff;border-radius:3px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#000000;text-decoration:none;"
+  btn_secondary = "display:inline-block;padding:12px 25px;background-color:#000000;border:1px solid #ffffff;border-radius:3px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#ffffff;text-decoration:none;"
+  btn_small     = "display:inline-block;white-space:nowrap;padding:7px 12px;background-color:#000000;border:1px solid #5e6162;border-radius:3px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.3px;text-transform:uppercase;color:#ffffff;text-decoration:none;"
+  card = "background-color:#0d0d0d;border:1px solid #262626;border-radius:4px;"
+-%>
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title><%= t('.subject', :date => @date) %></title>
+  <style>
+    body { margin:0; padding:0; background-color:#000000; }
+    a { color:#ffffff; }
+    @media only screen and (max-width:620px) {
+      .container { width:100% !important; }
+      .px { padding-left:20px !important; padding-right:20px !important; }
+      .stack { display:block !important; width:100% !important; box-sizing:border-box; }
+      .stack-gap { padding:0 0 12px 0 !important; }
+      .hide-mobile { display:none !important; }
+      .hero-title { font-size:24px !important; line-height:30px !important; }
+      .tz-cell { display:inline-block !important; width:50% !important; box-sizing:border-box; padding-bottom:12px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#000000;">
+  <%# Preheader: the grey preview line shown next to the subject in the inbox %>
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#000000;opacity:0;">
+    <%= t('.preheader') %>&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background-color:#000000;">
+    <tr>
+      <td align="center" style="padding:24px 10px 40px 10px;">
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+
+          <%# ── Header: logo + nav ─────────────────────────────────────── %>
+          <tr>
+            <td class="px" style="padding:0 4px 18px 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="middle" width="64">
+                    <a href="<%= @links[:site] %>"><img src="<%= image_url('mailer/rva-logo.png') %>" width="56" height="56" alt="RVA" style="display:block;border:0;border-radius:4px;"></a>
+                  </td>
+                  <td valign="middle" style="padding-left:12px;">
+                    <a href="<%= @links[:site] %>" style="<%= heading %>font-size:17px;line-height:20px;text-decoration:none;"><%= ORG::NAME %></a>
+                  </td>
+                  <td valign="middle" align="right" class="hide-mobile" style="<%= small %>font-size:12px;letter-spacing:1px;text-transform:uppercase;">
+                    <a href="<%= @links[:play] %>" style="color:#beb8bc;text-decoration:none;"><%= t('.nav.play') %></a>&nbsp;&nbsp;&nbsp;
+                    <a href="<%= @links[:seasons] %>" style="color:#beb8bc;text-decoration:none;"><%= t('.nav.seasons') %></a>&nbsp;&nbsp;&nbsp;
+                    <a href="<%= @links[:downloads] %>" style="color:#beb8bc;text-decoration:none;"><%= t('.nav.downloads') %></a>&nbsp;&nbsp;&nbsp;
+                    <a href="<%= @links[:faq] %>" style="color:#beb8bc;text-decoration:none;"><%= t('.nav.faq') %></a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <%# ── Divider ────────────────────────────────────────────────── %>
+          <tr>
+            <td height="1" bgcolor="#ffffff" style="height:1px;background-color:#ffffff;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+
+          <%# ── Hero ───────────────────────────────────────────────────── %>
+          <tr>
+            <td>
+              <a href="<%= @links[:site] %>"><img src="<%= image_url('mailer/season-hero.jpg') %>" width="600" alt="<%= t('.hero_alt', :date => @date) %>" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:#111111;color:#ffffff;font-family:Arial,sans-serif;font-size:24px;font-weight:bold;"></a>
+            </td>
+          </tr>
+
+          <%# ── Intro ────────────────────────────────────────────────── %>
+          <tr>
+            <td class="px" style="padding:32px 36px 0 36px;">
+              <div style="<%= heading %>font-size:22px;line-height:28px;"><%= (@user ? t('.intro.greeting', :username => @user.username) : t('.intro.greeting_generic')) %></div>
+              <p style="margin:10px 0 0 0;<%= body %>font-size:16px;line-height:25px;"><%= t('.intro.starts_html', :date => @date) %></p>
+            </td>
+          </tr>
+
+          <%# ── Time zones ─────────────────────────────────────────────── %>
+          <tr>
+            <td class="px" style="padding:30px 36px 0 36px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="<%= card %>">
+                <tr>
+                  <td style="padding:16px 18px 4px 18px;<%= small %>font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#beb8bc;"><%= t('.timezones.title') %></td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 10px 14px 10px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <% [['21:00', 'UTC-3', :utc3], ['19:00', 'UTC-5', :utc5], ['18:00', 'UTC-6', :utc6], ['16:00', 'UTC-8', :utc8]].each do |time, offset, key| %>
+                          <td class="tz-cell" width="25%" valign="top" style="padding:0 8px;">
+                            <div style="<%= heading %>font-size:20px;line-height:24px;"><%= time %></div>
+                            <div style="<%= small %>font-size:11px;line-height:15px;color:#ffffff;font-weight:bold;"><%= offset %></div>
+                            <div style="<%= small %>font-size:11px;line-height:15px;"><%= t(".timezones.#{key}") %></div>
+                          </td>
+                        <% end %>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <%# ── Main CTAs ──────────────────────────────────────────────── %>
+          <tr>
+            <td align="center" class="px" style="padding:28px 36px 8px 36px;">
+              <a href="<%= @links[:site] %>" style="<%= btn_primary %>"><%= t('.cta_site') %> &raquo;</a>
+              <span style="display:inline-block;width:10px;">&nbsp;</span>
+              <a href="<%= @links[:schedule] %>" style="<%= btn_secondary %>margin-top:8px;"><%= t('.cta_schedule') %> &raquo;</a>
+            </td>
+          </tr>
+
+          <%# ── How to join ────────────────────────────────────────────── %>
+          <tr>
+            <td class="px" style="padding:40px 36px 0 36px;">
+              <h2 style="margin:0;<%= heading %>font-size:24px;line-height:30px;"><%= t('.join.title') %></h2>
+              <p style="margin:6px 0 18px 0;<%= small %>"><%= t('.join.subtitle') %></p>
+
+              <% steps = [
+                   { :n => 1, :title => t('.join.step1_title'), :text => t('.join.step1_html'),
+                     :ctas => [[t('.join.step1_cta'), @links[:launcher]]] },
+                   { :n => 2, :title => t('.join.step2_title'), :text => t('.join.step2_html'),
+                     :ctas => [[t('.join.step2_cta_cars'), @links[:car_pack]], [t('.join.step2_cta_tracks'), @links[:track_pack]]] },
+                   { :n => 3, :title => t('.join.step3_title'), :text => t('.join.step3_html'),
+                     :ctas => [[t('.join.step3_cta'), @links[:discord]]] }
+                 ] %>
+              <% steps.each_with_index do |step, i| %>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="<%= card %>margin-bottom:12px;">
+                  <tr>
+                    <td width="64" valign="top" align="center" style="padding:18px 0 18px 14px;">
+                      <div style="width:44px;height:44px;line-height:44px;border-radius:22px;background-color:#ffffff;text-align:center;<%= heading %>font-size:20px;color:#000000;">0<%= step[:n] %></div>
+                    </td>
+                    <td valign="top" style="padding:18px 20px 18px 14px;">
+                      <div style="<%= heading %>font-size:16px;line-height:22px;"><%= step[:title] %></div>
+                      <div style="padding-top:6px;<%= body %>font-size:14px;line-height:21px;"><%= step[:text] %></div>
+                      <div style="padding-top:12px;">
+                        <% step[:ctas].each do |label, url| %>
+                          <a href="<%= url %>" style="<%= btn_small %>margin:0 6px 6px 0;"><%= label %> &rsaquo;</a>
+                        <% end %>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              <% end %>
+            </td>
+          </tr>
+
+          <%# ── Discord lobby announcement mock-up ─────────────────────── %>
+          <tr>
+            <td class="px" style="padding:12px 36px 0 36px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#313338;border-radius:6px;border-left:4px solid #5865f2;">
+                <tr>
+                  <td style="padding:10px 16px;border-bottom:1px solid #26272b;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;color:#f2f3f5;">
+                    <span style="color:#80848e;font-size:18px;">#</span>&nbsp;<%= t('.lobby.channel') %>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 16px 16px 16px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td valign="top" width="48">
+                          <img src="<%= image_url('mailer/rva-logo.png') %>" width="40" height="40" alt="" style="display:block;border:0;border-radius:20px;">
+                        </td>
+                        <td valign="top" style="padding-left:4px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">
+                          <span style="font-size:15px;font-weight:bold;color:#ffffff;"><%= t('.lobby.author') %></span>
+                          <span style="font-size:11px;color:#949ba4;">&nbsp;<%= t('.lobby.today') %></span>
+                          <div style="padding-top:3px;font-size:15px;line-height:21px;color:#dbdee1;font-weight:bold;"><%= t('.lobby.message') %></div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:8px 0 0 0;<%= small %>font-size:12px;line-height:17px;">
+                <%= t('.lobby.caption') %>
+                <a href="<%= @links[:faq] %>" style="color:#ffffff;"><%= t('.lobby.faq_link') %> &rsaquo;</a>
+              </p>
+            </td>
+          </tr>
+
+          <%# ── Find us ────────────────────────────────────────────────── %>
+          <tr>
+            <td class="px" style="padding:28px 36px 0 36px;">
+              <h2 style="margin:0 0 16px 0;<%= heading %>font-size:24px;line-height:30px;"><%= t('.community.title') %></h2>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <% [[:discord, 'mailer/discord.png'], [:github, 'mailer/github.png'], [:website, 'mailer/rva-logo.png']].each_with_index do |(key, icon), i| %>
+                    <td class="stack stack-gap" width="33%" valign="top" style="padding:0 <%= i < 2 ? 6 : 0 %>px 0 <%= i > 0 ? 6 : 0 %>px;">
+                      <a href="<%= @links[key == :website ? :site : key] %>" style="text-decoration:none;display:block;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="<%= card %>">
+                          <tr>
+                            <td align="center" style="padding:18px 10px 16px 10px;">
+                              <img src="<%= image_url(icon) %>" width="40" height="40" alt="" style="display:block;margin:0 auto;border:0;border-radius:<%= key == :website ? 6 : 0 %>px;">
+                              <div style="padding-top:10px;<%= heading %>font-size:14px;line-height:18px;"><%= t(".community.#{key}") %></div>
+                              <div style="padding-top:3px;<%= small %>font-size:12px;line-height:16px;"><%= t(".community.#{key}_text") %></div>
+                            </td>
+                          </tr>
+                        </table>
+                      </a>
+                    </td>
+                  <% end %>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <%# ── Contact ────────────────────────────────────────────────── %>
+          <tr>
+            <td class="px" style="padding:28px 36px 0 36px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #262626;border-bottom:1px solid #262626;">
+                <tr>
+                  <td style="padding:20px 0;">
+                    <div style="<%= heading %>font-size:15px;line-height:20px;"><%= t('.contact.title') %></div>
+                    <div style="padding-top:6px;<%= body %>font-size:14px;line-height:21px;">
+                      <%= t('.contact.text_html', :email => ORG::EMAIL, :issues => @links[:issues], :crowdin => @links[:crowdin], :sponsor => @links[:sponsor]) %>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <%# ── Sign-off + footer ──────────────────────────────────────── %>
+          <tr>
+            <td align="center" class="px" style="padding:30px 36px 0 36px;">
+              <div style="<%= heading %>font-size:18px;line-height:24px;"><%= t('.footer.see_you') %></div>
+              <div style="width:120px;height:1px;background-color:#5e6162;margin:16px auto 18px auto;font-size:0;line-height:0;">&nbsp;</div>
+              <p style="margin:0 0 6px 0;<%= small %>font-size:12px;line-height:17px;"><%= t('.footer.reason') %></p>
+              <p style="margin:0 0 6px 0;<%= small %>font-size:12px;line-height:17px;"><%= t('.footer.unsubscribe') %></p>
+              <p style="margin:0;<%= small %>font-size:12px;line-height:17px;"><%= t('.footer.copyright', :year => Date.current.year) %></p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

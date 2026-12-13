@@ -1417,3 +1417,61 @@ en:
       next: Next &rsaquo;
       previous: "&lsaquo; Prev"
       truncate: "&hellip;"
+  announcement_mailer:
+    season_start:
+      subject: "The new RVA season starts %{date}!"
+      preheader: "Daily races at 00:00 UTC and everything you need to get on the grid."
+      hero_alt: "New season starts %{date}"
+      nav:
+        play: Play
+        seasons: Seasons
+        downloads: Downloads
+        faq: FAQ
+      intro:
+        greeting: "Hey, %{username}!"
+        greeting_generic: "Hey, racer!"
+        starts_html: "The new RVA season starts on <b style='color:#ffffff;'>%{date}</b>, and we'd love to have you racing with us."
+      timezones:
+        title: "We play daily at 00:00 UTC"
+        utc3: "Chile · Argentina · Brazil"
+        utc5: "Colombia · Peru · US East"
+        utc6: "Mexico · Central America"
+        utc8: "US West"
+      cta_site: "Go to rva.lat"
+      cta_schedule: "Weekly schedule"
+      join:
+        title: Get on the grid
+        subtitle: "New here, or need a refresher? Three steps and you're racing."
+        step1_title: Install RVGL
+        step1_html: "Get the RVGL Launcher. The first time you open it, pick an install folder and choose the <b style='color:#ffffff;'>Original</b> game preset."
+        step1_cta: Get the launcher
+        step2_title: Install the RVA packs
+        step2_html: "In the launcher's <b style='color:#ffffff;'>Packs</b> tab, tick <code style='color:#ffffff;'>rva_cars</code> and <code style='color:#ffffff;'>rva_tracks</code>, then click <b style='color:#ffffff;'>Install Packages</b>. Prefer doing it by hand? Download the zips and unzip them into your RVGL folder."
+        step2_cta_cars: Car Pack
+        step2_cta_tracks: Track Pack
+        step3_title: Join a lobby
+        step3_html: "Every lobby is announced in <b style='color:#ffffff;'>#lobby-rva</b> on our Discord. When a room opens, copy its IP, then in RVGL go to <b style='color:#ffffff;'>Play Multiplayer → Join Game</b> and paste it."
+        step3_cta: Join our Discord
+      lobby:
+        channel: lobby-rva
+        author: RVA Organizer
+        today: Today at 00:00
+        message: "Lobby is UP! - IP: bgm.rva.lat"
+        caption: "Example announcement. Each organizer posts their own IP. Some sessions use a password: the FAQ shows how to join those."
+        faq_link: Read the FAQ
+      community:
+        title: Find us
+        discord: Discord
+        discord_text: Lobbies, results and chat
+        github: GitHub
+        github_text: The code behind rva.lat
+        website: rva.lat
+        website_text: Rankings and stats
+      contact:
+        title: Questions?
+        text_html: "Reply to this email or write to <a href='mailto:%{email}' style='color:#ffffff;'>%{email}</a>. Found a bug on the site? <a href='%{issues}' style='color:#ffffff;'>Open an issue on GitHub</a>. Want to help? <a href='%{crowdin}' style='color:#ffffff;'>Translate RVA</a> or <a href='%{sponsor}' style='color:#ffffff;'>become a sponsor</a>."
+      footer:
+        reason: "You're receiving this because you have an account on rva.lat."
+        unsubscribe: "Don't want announcements like this one? Reply with \"unsubscribe\"."
+        copyright: "© 2017-%{year} Re-Volt America"
+        see_you: See you on the track!
