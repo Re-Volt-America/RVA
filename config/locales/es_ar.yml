@@ -1230,11 +1230,13 @@ es-AR:
     placeholder:
       search: "Buscar..."
     sort:
-      default: "Ordenar por"
+      label: "Ordenar por:"
       name-asc: "Nombre (A-Z)"
       name-desc: "Nombre (Z-A)"
       rating-asc: "Calificación (Primero el más bajo)"
       rating-desc: "Calificación (Primero el más alto)"
+      multiplier-desc: "Multiplicador (Primero el más alto)"
+      multiplier-asc: "Multiplicador (Primero el más bajo)"
   #Kaminari
   helpers:
     page_entries_info:

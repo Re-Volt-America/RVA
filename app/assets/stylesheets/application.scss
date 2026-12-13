@@ -658,3 +658,36 @@ a.btn-important-2.disabled, fieldset:disabled a.btn-important-2 {
     color: #d4a017;
   }
 }
+
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  .list-toolbar-search {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .list-toolbar-sort {
+    margin-left: auto;
+  }
+}
+
+// "Sort by:" sits outside the select, like the sorter on the stats page.
+.sort-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+
+  label {
+    margin-bottom: 0;
+  }
+
+  .sort-selector {
+    width: auto;
+    cursor: pointer;
+  }
+}

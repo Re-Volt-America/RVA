@@ -157,6 +157,21 @@
     opacity: 1;
   }
 
+  .sort-selector {
+    width: auto;
+    padding-right: 2.25rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .list-toolbar #cars-category-dropdown {
+      order: 1;
+    }
+
+    .list-toolbar .list-toolbar-sort {
+      order: 2;
+    }
+  }
+
   .search-bar {
     background: black;
     padding-top: 10px;

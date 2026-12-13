@@ -13,13 +13,12 @@
 = render :partial => "application/subnav", :locals => {:season => selected_season, :rankings => selected_season&.rankings}
 
 #tracks
-  = form_tag(tracks_path, method: :get) do
+  -# Enter in the search box submits the form; changing the sort submits it too, keeping the query.
+  = form_tag(tracks_path, method: :get, class: "list-toolbar mb-3") do
     = hidden_field_tag :season, params[:season] if params[:season].present?
-    .form-group
-      = text_field_tag :query, params[:query], class: 'form-control', placeholder: t("misc.placeholder.search")
-      = render "application/sort_selector"
-      = button_tag type: 'submit', class: 'btn' do
-        %i.fa.fa-search
+    = text_field_tag :query, params[:query], class: 'form-control list-toolbar-search', placeholder: t("misc.placeholder.search")
+    .list-toolbar-sort
+      = render "application/sort_selector", :default => "name_asc"
 
   = paginate @tracks
 
