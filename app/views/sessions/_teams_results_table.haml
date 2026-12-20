@@ -134,7 +134,7 @@
 
             - if item.is_a?(Car)
               %td.car{:colspan => colspan}
-                = link_to item.name, car_path(item), :"data-toggle" => "tooltip", :"data-placement" => "top", :"data-html" => "true", :title => "<div class='car-tooltip-content'><h5>#{item.name}</h5><img src='#{item.thumbnail_url}' alt='#{item.name}' /><div class='car-details'><span>Speed: #{item.speed}</span><span>Weight: #{item.weight}</span></div></div>"
+                = link_to item.name, car_path(item), :"data-toggle" => "tooltip", :"data-placement" => "top", :"data-html" => "true", :title => "<div class='car-tooltip-content'><h5>#{item.name}</h5><img src='#{item.thumbnail_url}' alt='#{item.name}' /><div class='car-details'><span>#{t("rva.cars.features.multiplier")}: #{item.multiplier}</span></div><div class='car-details'><span>#{t("rva.cars.features.speed")}: #{item.speed}</span><span>#{t("rva.cars.features.acceleration")}: #{item.accel}</span></div></div>"
             - if item.is_a?(String) && item.start_with?('?')
               %td.car{:colspan => colspan}
                 = item.tr('?', '')
