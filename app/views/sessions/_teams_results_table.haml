@@ -54,7 +54,7 @@
         - @results_table.tracks.each do |item|
           %th.text-center.align-middle{:width => "4%"}
             - if item.is_a?(Track)
-              = link_to item.short_name, track_path(item), :"data-toggle" => "tooltip", :"data-placement" => "top", :"data-html" => "true", :title => "<div class='track-tooltip-content'><h5>#{item.name}</h5><img src='#{item.thumbnail_url}' alt='#{item.name}' /><div class='track-details'><span>Difficulty: #{item.difficulty_name}</span></div></div>"
+              = link_to item.short_name, track_path(item), :"data-toggle" => "tooltip", :"data-placement" => "top", :"data-html" => "true", :title => "<div class='track-tooltip-content'><h5>#{item.name}</h5><img src='#{item.thumbnail_url}' alt='#{item.name}' /><div class='track-details'><span>#{t("rva.tracks.format.difficulty.title")}: #{t("rva.tracks.format.difficulty.#{item.difficulty_name}")}</span></div></div>"
             - else
               %span{:"data-toggle" => "tooltip", :"data-placement" => "top", :title => t("results.container.tracks.not-found")}
                 = "?"

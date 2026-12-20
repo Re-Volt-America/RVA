@@ -52,9 +52,9 @@ class Track
     "#{ORG::TRACKS_REPO_URL}/gfx/#{folder_name}.bmp"
   end
 
-  # @return [String] Capitalised name of the track difficulty as a string
+  # @return [String] Track difficulty as a string (easy, medium, hard, extreme)
   def difficulty_name
-    SYS::RVGL_TRACK_DIFFICULTY_NAMES[difficulty].capitalize.gsub(/-[a-z]/, &:upcase)
+    SYS::RVGL_TRACK_DIFFICULTY_NAMES[difficulty]
   end
 
   # @return [Integer] Amount of ratings submitted for this track
