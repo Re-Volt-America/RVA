@@ -29,15 +29,6 @@ class SessionsController < ApplicationController
       @session.set(:results_data => @results_table.as_serialized)
     end
 
-    # Car usage analysis
-    @car_usage = @results_table.rows.each_with_object(Hash.new(0)) do |row, hash|
-      cars = row.cars.select { |car| car.is_a?(Car) }
-      cars.each do |car|
-        next unless car.respond_to?(:name)
-        hash[car.name] += 1
-      end
-    end.sort_by { |_, count| -count }.to_h  # Sort by frequency in descending order
-
     respond_with @session do |format|
       format.json { render :layout => false }
     end
