@@ -380,6 +380,7 @@ en-GB:
           medium: "Medium"
           hard: "Hard"
           extreme: "Extreme"
+          unknown: "Unknown"
         length:
           title: "Length"
           short: "Short"
