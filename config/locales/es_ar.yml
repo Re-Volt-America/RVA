@@ -377,6 +377,7 @@ es-AR:
           medium: "Media"
           hard: "Difícil"
           extreme: "Extrema"
+          unknown: "Unknown"
         length:
           title: "Longitud"
           short: "Corta"
