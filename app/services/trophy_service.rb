@@ -43,9 +43,6 @@ class TrophyService
       newly_awarded << trophy if @user.award_trophy(trophy.key)
     end
 
-    return [] if newly_awarded.empty?
-
-    @user.save
     newly_awarded.each { |trophy| notify(trophy) }
     newly_awarded
   end

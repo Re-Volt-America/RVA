@@ -139,6 +139,22 @@ namespace :trophies do
 
     puts "Removed #{removed} '#{key}' trophy from #{user.username}."
   end
+
+  # Removes duplicate trophies, keeping the first one.
+  desc 'Remove duplicate trophies from every player, keeping the first one. Usage: rake trophies:dedupe'
+  task :dedupe => :environment do
+    removed = 0
+
+    User.where(:'trophies.1'.exists => true).pluck(:id).each do |uid|
+      user = User.find(uid)
+      extras = user.trophies.group_by(&:key).values.flat_map { |copies| copies.drop(1) }
+      extras.each(&:destroy)
+      removed += extras.size
+    end
+
+    puts "Removed #{removed} duplicate trophies."
+  end
+
   desc 'DESTRUCTIVE: remove every trophy (and all trophy notifications) from ' \
        'ALL players. Usage: rake trophies:wipe'
   task :wipe => :environment do
