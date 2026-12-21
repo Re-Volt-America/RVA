@@ -377,6 +377,7 @@ it:
           medium: "Media"
           hard: "Difficile"
           extreme: "Estremo"
+          unknown: "Unknown"
         length:
           title: "Lunghezza"
           short: "Breve"
