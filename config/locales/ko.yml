@@ -377,6 +377,7 @@ ko:
           medium: "보통"
           hard: "어려움"
           extreme: "극한"
+          unknown: "Unknown"
         length:
           title: "길이"
           short: "짧음"
