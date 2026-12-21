@@ -380,6 +380,7 @@ lol:
           medium: "Meh"
           hard: "NOT EZ"
           extreme: "TOO HARD :("
+          unknown: "Unknown"
         length:
           title: "leng"
           short: "Smol"
