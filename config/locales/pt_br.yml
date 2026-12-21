@@ -377,6 +377,7 @@ pt:
           medium: "Médio"
           hard: "Difícil"
           extreme: "Extrema"
+          unknown: "Unknown"
         length:
           title: "Distância"
           short: "Curta"
