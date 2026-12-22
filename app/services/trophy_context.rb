@@ -260,6 +260,7 @@ class TrophyContext
 
       leaders.any? do |leader|
         next false unless finished_session_ahead_of?(session, leader)
+        next false unless similar_race_count?(session, leader)
 
         their_mult = session_car_multiplier(session, leader)
         their_mult && their_mult <= my_mult
@@ -360,6 +361,13 @@ class TrophyContext
     mine = session.racer_result_entries.find { |e| e.username == user.username }
     theirs = session.racer_result_entries.find { |e| e.username == username }
     mine && theirs && mine.official_score.to_f > theirs.official_score.to_f
+  end
+
+  # Stops a win from counting when the other player left early.
+  def similar_race_count?(session, username, max_difference = 2)
+    mine = session.racer_result_entries.find { |e| e.username == user.username }
+    theirs = session.racer_result_entries.find { |e| e.username == username }
+    mine && theirs && (mine.race_count.to_i - theirs.race_count.to_i).abs <= max_difference
   end
 
   # Average car multiplier a racer used in a session (nil if unknown).

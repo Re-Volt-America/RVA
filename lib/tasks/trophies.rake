@@ -155,6 +155,37 @@ namespace :trophies do
     puts "Removed #{removed} duplicate trophies."
   end
 
+  # Removes a trophy from players who don't meet its current rule.
+  desc 'Recheck ONE trophy and remove it (and its notification) from players who no longer meet its rule. ' \
+       'Run this after changing a trophy definition. Usage: rake "trophies:recheck[giant_slayer]"'
+  task :recheck, [:key] => :environment do |_t, args|
+    key = args[:key].to_s
+    abort 'Usage: rake "trophies:recheck[trophy_key]"' if key.empty?
+
+    trophy = Trophy.find(key)
+    abort "No trophy defined with key '#{key}'" if trophy.nil?
+    abort "'#{key}' is granted by an admin, so there is no rule to recheck" if trophy.manual?
+
+    TrophyContext.reset_shared_caches!
+    kept = removed = 0
+
+    User.where(:'trophies.key' => key).pluck(:id).each do |uid|
+      user = User.find(uid)
+
+      if trophy.earned_by?(TrophyContext.new(user))
+        kept += 1
+        next
+      end
+
+      user.trophies.where(:key => key).destroy_all
+      Notification.where(:user_id => user.id, :kind => 'trophy', :trophy_key => key).delete_all
+      removed += 1
+      puts "  Removed from #{user.username}"
+    end
+
+    puts "Rechecked '#{key}': #{removed} removed, #{kept} kept."
+  end
+
   desc 'DESTRUCTIVE: remove every trophy (and all trophy notifications) from ' \
        'ALL players. Usage: rake trophies:wipe'
   task :wipe => :environment do
