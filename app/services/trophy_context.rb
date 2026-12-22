@@ -51,10 +51,12 @@ class TrophyContext
   # --- Session-based helpers ------------------------------------------------
 
   # Every session this user has taken part in.
+  # Loads the racers up front, so we don't query a user for every race entry.
   def sessions
     @sessions ||= Session
                   .where('racer_result_entries.username' => user.username)
                   .without(:session_log_data, :results_data)
+                  .includes(:races => { :racer_entries => :user })
                   .to_a
   end
 

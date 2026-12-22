@@ -58,6 +58,9 @@ class SessionImportJob < ApplicationJob
     )
 
     invalidate_session_caches
+
+    # Trophies can take a while, so check them after the import is marked as done.
+    TrophyService.sync_session_participants(session)
   rescue StandardError => e
     finished = Time.current
     started_at = import&.started_at
