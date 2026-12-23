@@ -963,7 +963,7 @@ es-CL:
           description: "Take part in every season ever held"
         giant_slayer:
           name: "Giant Slayer"
-          description: "Beat a top-5 player (by obtained points) who was driving a car with equal or lower multiplier than yours"
+          description: "Finish a session ahead of a top-5 player (by obtained points) who drove a car with an equal or lower multiplier than yours"
         going_nuclear:
           name: "Going Nuclear!"
           description: "Beat NUC in a session"
