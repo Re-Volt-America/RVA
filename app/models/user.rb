@@ -143,19 +143,25 @@ class User
     trophies.any? { |t| t.key == key.to_s }
   end
 
-  # Grants the trophy in memory (does NOT save). Returns true if it was newly
-  # added, false if the user already had it. Persisting is the caller's job.
+  # Gives the user a trophy and saves it. Returns false if they already have it.
+  # The database checks too, so two imports at once can't add it twice.
   def award_trophy(key)
     return false if has_trophy?(key)
 
-    trophies << AwardedTrophy.new(:key => key.to_s, :awarded_at => Time.current)
-    true
+    trophy = AwardedTrophy.new(:key => key.to_s, :awarded_at => Time.current)
+    result = self.class.collection.update_one(
+      { '_id' => id, 'trophies.key' => { '$ne' => key.to_s } },
+      { '$push' => { 'trophies' => trophy.as_document } }
+    )
+    reload
+    result.modified_count == 1
   end
 
   # Awarded trophies paired with their (code-defined) definition, dropping any
   # whose definition no longer exists, sorted by tier then award date.
   def earned_trophies
     trophies
+      .uniq(&:key) # skip duplicates
       .map { |t| [t, Trophy.find(t.key)] }
       .reject { |(_awarded, definition)| definition.nil? }
       .sort_by { |(awarded, definition)| [definition.tier_index, awarded.awarded_at || Time.at(0)] }

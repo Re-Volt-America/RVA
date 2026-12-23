@@ -250,22 +250,21 @@ class TrophyContext
     race_wins.any? { |(_s, _r, e)| entry_car_name(e).to_s.strip.downcase == target }
   end
 
-  # Did the user beat a top `top_n` player (by obtained points) in a race while
-  # that player was driving a car of equal or lower multiplier than the user's?
-  # Only races where both cars are known (by multiplier) can qualify.
+  # Did the user finish a session ahead of a top player whose car multiplier
+  # was equal or lower than theirs?
   def beat_top_player_with_lesser_car?(top_n = 5)
     leaders = top_points_usernames(top_n) - [user.username]
     return false if leaders.empty?
 
-    my_race_entries.any? do |(_session, race, mine)|
-      my_mult = car_multiplier(mine)
+    sessions.any? do |session|
+      my_mult = session_car_multiplier(session, user.username)
       next false if my_mult.nil?
 
-      race.racer_entries.any? do |other|
-        next false unless leaders.include?(other.username)
-        next false unless other.position.to_i > mine.position.to_i # user finished ahead
+      leaders.any? do |leader|
+        next false unless finished_session_ahead_of?(session, leader)
+        next false unless similar_race_count?(session, leader)
 
-        their_mult = car_multiplier(other)
+        their_mult = session_car_multiplier(session, leader)
         their_mult && their_mult <= my_mult
       end
     end
@@ -357,6 +356,29 @@ class TrophyContext
   def car_multipliers
     self.class.shared_cache[:car_multipliers] ||=
       Car.all.only(:multiplier).each_with_object({}) { |car, map| map[car.id] = car.multiplier }
+  end
+
+  # Did the user finish the session with a higher score than this player?
+  def finished_session_ahead_of?(session, username)
+    mine = session.racer_result_entries.find { |e| e.username == user.username }
+    theirs = session.racer_result_entries.find { |e| e.username == username }
+    mine && theirs && mine.official_score.to_f > theirs.official_score.to_f
+  end
+
+  # Stops a win from counting when the other player left early.
+  def similar_race_count?(session, username, max_difference = 2)
+    mine = session.racer_result_entries.find { |e| e.username == user.username }
+    theirs = session.racer_result_entries.find { |e| e.username == username }
+    mine && theirs && (mine.race_count.to_i - theirs.race_count.to_i).abs <= max_difference
+  end
+
+  # Average car multiplier a racer used in a session (nil if unknown).
+  def session_car_multiplier(session, username)
+    multipliers = session.races.filter_map do |race|
+      entry = race.get_racer_entry_by_name(username)
+      entry && car_multiplier(entry)
+    end
+    multipliers.empty? ? nil : multipliers.sum / multipliers.size
   end
 
 
