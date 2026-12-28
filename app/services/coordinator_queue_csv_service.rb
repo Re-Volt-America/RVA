@@ -30,6 +30,9 @@ class CoordinatorQueueCsvService
   end
 
   def generate
+    # Random days use random cars in every race. i forgor to add it
+    random_cars = @track_list.category == SYS::CATEGORY::RANDOM
+
     CSV.generate do |csv|
       csv << HEADERS
 
@@ -42,7 +45,7 @@ class CoordinatorQueueCsvService
         end
 
         csv << [track.folder_name, GAME_TYPE, PLAY_MODE, NUM_CARS, entry.lap_count, PICKUPS,
-                variant.include?('M'), variant.include?('R'), false, false, nil, nil, false]
+                variant.include?('M'), variant.include?('R'), random_cars, false, nil, nil, false]
       end
     end
   end
