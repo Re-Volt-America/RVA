@@ -36,9 +36,10 @@ $tier-platinum: #67d3f9;
   }
 
   // Grey icon tile. The icon scales with the tile (container units) so it fills
-  // a consistent share of the square. No per-tier colour, no hover motion.
+  // a consistent share of the square. Only trophies with ranks get a colour.
   // The description shows as a Bootstrap tooltip (data-toggle="tooltip" + title).
   .trophy-icon {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,6 +48,7 @@ $tier-platinum: #67d3f9;
     background: #eee;
     color: #444;
     border-radius: 4px;
+    overflow: hidden;
     container-type: inline-size;
 
     .fa {
@@ -56,11 +58,65 @@ $tier-platinum: #67d3f9;
     }
   }
 
+  // Bronze, silver and gold tiles for ranks 1, 2 and 3.
+  .rank-1 .trophy-icon { background: linear-gradient(160deg, #e2a062, $tier-bronze 62%); }
+  .rank-2 .trophy-icon { background: linear-gradient(160deg, #d3dce5, #97a6b5 62%); }
+  .rank-3 .trophy-icon { background: linear-gradient(160deg, #ffdb5c, $tier-gold 62%); }
+
+  .ranked .trophy-icon {
+    color: #2a2a2a;
+
+    .fa { font-size: 52cqw; }
+  }
+
+  // How many times the player did it
+  .trophy-count {
+    position: absolute;
+    right: 0.5em;
+    bottom: 0.5em;
+    font-family: NissanOpti-Italic, serif;
+    font-size: 1rem;
+    font-size: 9.5cqw;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  // The "Rank 2" ribbon in the top corner. Only shows on hover.
+  .trophy-rank {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    display: flex;
+    align-items: center;
+    height: 1.9em;
+    padding: 1px 0.7em 0 1.6em;
+    font-family: NissanOpti-Italic, serif;
+    font-size: 0.85rem;
+    font-size: 7.4cqw;
+    font-weight: bold;
+    line-height: 1;
+    white-space: nowrap;
+    color: #fff;
+    background-color: #151515;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 1.15em 100%);
+    opacity: 0;
+    transform: translateX(0.8em);
+    transition: opacity 0.15s, transform 0.15s;
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  .ranked:hover {
+    .trophy-icon { border-top-right-radius: 0; }
+    .trophy-rank { opacity: 1; transform: none; }
+  }
+
   .trophy-name {
     margin: 0;
     font-family: NissanOpti, serif;
     font-size: 0.95rem;
     font-weight: bold;
+    font-kerning: none; // stops "Mr." from looking like "Mn"
     color: #fff;
   }
 }

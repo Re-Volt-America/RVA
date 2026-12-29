@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'set'
-
 # The object passed to every trophy condition. It answers the questions a
 # trophy definition needs ("has this user won 10 sessions?", "did they ever
 # win a session driving the Mouse?", ...) against the user's current full
@@ -69,18 +67,22 @@ class TrophyContext
     won_sessions.size
   end
 
-  # Did the user ever win a session while driving a car with the given name in
+  # How many sessions did the user win while driving a car with the given name in
   # EVERY race of that session they took part in? (They must have at least one
   # entry, and all of their entries must use the car.) Matching is
   # case-insensitive.
-  def won_session_with_car?(car_name)
+  def won_sessions_with_car_count(car_name)
     target = car_name.to_s.strip.downcase
-    return false if target.empty?
+    return 0 if target.empty?
 
-    won_sessions.any? do |session|
+    won_sessions.count do |session|
       entries = session.races.map { |race| race.get_racer_entry_by_name(user.username) }.compact
       entries.any? && entries.all? { |entry| entry_car_name(entry).to_s.strip.downcase == target }
     end
+  end
+
+  def won_session_with_car?(car_name)
+    won_sessions_with_car_count(car_name).positive?
   end
 
   # Did the user ever win a race (position 1) at a track with the given name?
@@ -100,9 +102,9 @@ class TrophyContext
 
   # --- Ranking-based helpers ------------------------------------------------
 
-  # Did the user finish 1st in any *concluded* ranking?
-  def won_ranking?
-    ranking_data[:winners].include?(user.username)
+  # How many *concluded* rankings did the user finish 1st in?
+  def ranking_win_count
+    ranking_data[:winners][user.username]
   end
 
   # --- Race-entry helpers ---------------------------------------------------
@@ -149,26 +151,30 @@ class TrophyContext
     end
   end
 
-  # Won every race they took part in, in a session with at least `min_races` races (default 20).
-  def perfect_session?(min_races = 20)
-    sessions.any? do |session|
+  # Sessions where they won every race they took part in, with at least `min_races` races (default 20).
+  def perfect_session_count(min_races = 20)
+    sessions.count do |session|
       entries = session.races.map { |race| race.get_racer_entry_by_name(user.username) }.compact
       entries.size >= min_races && entries.all? { |e| e.position.to_i == 1 }
     end
   end
 
-  # Longest run of consecutive session wins (ordered chronologically).
-  def max_consecutive_session_wins
-    best = current = 0
+  # How many times the user won `length` sessions in a row. Every win only counts
+  # once, so 6 wins in a row are 2 hat-tricks.
+  def win_streak_count(length = 3)
+    streaks = current = 0
     sessions.sort_by { |s| [s.date || Date.new(0), s.number.to_i] }.each do |session|
       if session_winner(session) == user.username
         current += 1
-        best = current if current > best
+        if current == length
+          streaks += 1
+          current = 0
+        end
       else
         current = 0
       end
     end
-    best
+    streaks
   end
 
   # Number of sessions this user finished 2nd in (by official score).
@@ -199,13 +205,12 @@ class TrophyContext
 
   # --- Head-to-head & leaderboard helpers -----------------------------------
 
-  # Did the user finish ahead of `target_username` (higher official score) in a
-  # session they both took part in? Usernames are stored upper-case.
-  def beat_user_in_session?(target_username)
+  # how many sessions did the user finish ahead of target_username
+  def sessions_ahead_of_user_count(target_username)
     target = target_username.to_s.strip.upcase
-    return false if target.empty? || target == user.username
+    return 0 if target.empty? || target == user.username
 
-    sessions.any? do |session|
+    sessions.count do |session|
       mine = session.racer_result_entries.find { |e| e.username == user.username }
       theirs = session.racer_result_entries.find { |e| e.username == target }
       mine && theirs && mine.official_score.to_f > theirs.official_score.to_f
@@ -250,13 +255,11 @@ class TrophyContext
     race_wins.any? { |(_s, _r, e)| entry_car_name(e).to_s.strip.downcase == target }
   end
 
-  # Did the user finish a session ahead of a top player whose car multiplier
-  # was equal or lower than theirs?
-  def beat_top_player_with_lesser_car?(top_n = 5)
+  def giant_slayer_session_count(top_n = 5)
     leaders = top_points_usernames(top_n) - [user.username]
-    return false if leaders.empty?
+    return 0 if leaders.empty?
 
-    sessions.any? do |session|
+    sessions.count do |session|
       my_mult = session_car_multiplier(session, user.username)
       next false if my_mult.nil?
 
@@ -277,9 +280,9 @@ class TrophyContext
     session.racer_result_entries.max_by { |entry| entry.official_score.to_f }&.username
   end
 
-  # Cached once for the whole run: a {ranking_id => season_id} map, and the set of
-  # usernames who have won a *concluded* ranking. Built from a single aggregation
-  # plus one pass over rankings/seasons, so evaluating won_ranking? and season
+  # Cached once for the whole run: a {ranking_id => season_id} map, and how many
+  # *concluded* rankings each username has won. Built from a single aggregation
+  # plus one pass over rankings/seasons, so evaluating ranking_win_count and season
   # participation never issues a per-user ranking query.
   def ranking_data
     self.class.shared_cache[:ranking_data] ||= build_ranking_data
@@ -301,7 +304,7 @@ class TrophyContext
     end
 
     ranking_season = {}
-    winners = Set.new
+    winners = Hash.new(0)
     rankings.each do |ranking|
       ranking_season[ranking.id] = ranking.season_id
 
@@ -312,7 +315,7 @@ class TrophyContext
       next unless concluded
 
       top = ranking.racer_result_entries.max_by { |entry| entry.official_score.to_f }
-      winners << top.username if top
+      winners[top.username] += 1 if top
     end
 
     { :ranking_season => ranking_season, :winners => winners }

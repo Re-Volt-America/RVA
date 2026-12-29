@@ -18,6 +18,7 @@ class Notification
   # e.g. 'trophy'. Kept generic so other notification kinds can be added later.
   field :kind, :type => String
   field :trophy_key, :type => String
+  field :trophy_rank, :type => Integer # only set when the player reached a new rank
   field :read, :type => Boolean, :default => false
 
   index({ :user_id => 1, :read => 1 })

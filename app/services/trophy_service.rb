@@ -3,9 +3,9 @@
 # Awards trophies to users based on their current state, and creates a
 # notification for each newly-earned trophy.
 #
-# Only grants trophies the user doesn't already
-# hold, so it is safe to run after every session import AND as a full backfill
-# (see `rake trophies:recompute`).
+# Only grants trophies the user doesn't already hold, and updates the count of
+# the ones with ranks, so it is safe to run after every session import AND as a
+# full backfill (see rake trophies:recompute).
 class TrophyService
   # Sync a single user, returning the list of Trophy definitions newly awarded.
   def self.sync(user, sessions: nil)
@@ -37,10 +37,16 @@ class TrophyService
 
     Trophy.all.each do |trophy|
       next if trophy.manual? # granted by an admin only
-      next if @user.has_trophy?(trophy.key)
+
+      if @user.has_trophy?(trophy.key)
+        update_rank(trophy, context) if trophy.ranked?
+        next
+      end
+
       next unless trophy.earned_by?(context)
 
-      newly_awarded << trophy if @user.award_trophy(trophy.key)
+      count = trophy.count_for(context) if trophy.ranked?
+      newly_awarded << trophy if @user.award_trophy(trophy.key, count)
     end
 
     newly_awarded.each { |trophy| notify(trophy) }
@@ -49,11 +55,22 @@ class TrophyService
 
   private
 
-  def notify(trophy)
+  # Saves the new count and tells the player if they reached a new rank.
+  def update_rank(trophy, context)
+    count = trophy.count_for(context)
+    old_count = @user.update_trophy_count(trophy.key, count)
+    return if old_count.nil? # counted for the first time
+
+    rank = trophy.rank_for(count)
+    notify(trophy, rank) if rank > trophy.rank_for(old_count)
+  end
+
+  def notify(trophy, rank = nil)
     Notification.create(
       :user => @user,
       :kind => 'trophy',
-      :trophy_key => trophy.key.to_s
+      :trophy_key => trophy.key.to_s,
+      :trophy_rank => rank
     )
   end
 end

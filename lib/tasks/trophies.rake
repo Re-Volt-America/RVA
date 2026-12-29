@@ -155,7 +155,7 @@ namespace :trophies do
     puts "Removed #{removed} duplicate trophies."
   end
 
-  # Removes a trophy from players who don't meet its current rule.
+  # Removes a trophy from players who don't meet its current rule & corrects the count ofothers.
   desc 'Recheck ONE trophy and remove it (and its notification) from players who no longer meet its rule. ' \
        'Run this after changing a trophy definition. Usage: rake "trophies:recheck[giant_slayer]"'
   task :recheck, [:key] => :environment do |_t, args|
@@ -171,8 +171,10 @@ namespace :trophies do
 
     User.where(:'trophies.key' => key).pluck(:id).each do |uid|
       user = User.find(uid)
+      context = TrophyContext.new(user)
 
-      if trophy.earned_by?(TrophyContext.new(user))
+      if trophy.earned_by?(context)
+        user.trophies.find_by(:key => key).set(:count => trophy.count_for(context)) if trophy.ranked?
         kept += 1
         next
       end

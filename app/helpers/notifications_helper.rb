@@ -17,7 +17,11 @@ module NotificationsHelper
     case notification.kind
     when 'trophy'
       name = notification.trophy&.name || t('users.trophies.unknown')
-      t('notifications.trophy-earned', :name => name)
+      if notification.trophy_rank
+        t('notifications.trophy-rank-up', :name => name, :rank => notification.trophy_rank)
+      else
+        t('notifications.trophy-earned', :name => name)
+      end
     else
       ''
     end

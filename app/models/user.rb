@@ -145,16 +145,31 @@ class User
 
   # Gives the user a trophy and saves it. Returns false if they already have it.
   # The database checks too, so two imports at once can't add it twice.
-  def award_trophy(key)
+  def award_trophy(key, count = nil)
     return false if has_trophy?(key)
 
-    trophy = AwardedTrophy.new(:key => key.to_s, :awarded_at => Time.current)
+    trophy = AwardedTrophy.new(:key => key.to_s, :awarded_at => Time.current, :count => count)
     result = self.class.collection.update_one(
       { '_id' => id, 'trophies.key' => { '$ne' => key.to_s } },
       { '$push' => { 'trophies' => trophy.as_document } }
     )
     reload
     result.modified_count == 1
+  end
+
+  # Saves how many times the user did a trophy. The count never goes down.
+  # Returns the count from before (nil if there wasn't one).
+  def update_trophy_count(key, count)
+    old_count = trophies.find { |t| t.key == key.to_s }&.count
+    return old_count if old_count.to_i >= count
+
+    before = self.class.collection.find_one_and_update(
+      { '_id' => id, 'trophies.key' => key.to_s },
+      { '$max' => { 'trophies.$.count' => count } },
+      :projection => { 'trophies' => 1 }
+    )
+    reload
+    before && before['trophies'].find { |t| t['key'] == key.to_s }['count']
   end
 
   # Awarded trophies paired with their (code-defined) definition, dropping any
