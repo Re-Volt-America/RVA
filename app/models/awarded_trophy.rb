@@ -10,6 +10,7 @@ class AwardedTrophy
 
   field :key, :type => String
   field :awarded_at, :type => Time
+  field :count, :type => Integer # only for trophies with ranks
 
   validates_presence_of :key
 

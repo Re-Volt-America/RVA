@@ -1,4 +1,9 @@
-.trophy-card{:"data-toggle" => "tooltip", :"data-placement" => "top", :title => trophy.description}
+- rank = trophy.rank_for(awarded.count)
+.trophy-card{:class => (["ranked", "rank-#{rank}"] if rank), :"data-toggle" => "tooltip", :"data-placement" => "top", :title => trophy.description(rank)}
   .trophy-icon
+    - if rank
+      %span.trophy-rank= t("users.trophies.rank", :number => rank)
     %i.fa{:class => trophy.icon, :"aria-hidden" => true}
+    - if rank && awarded.count.to_i > 1
+      %span.trophy-count= trophy.count_label(awarded.count)
   %h4.trophy-name= trophy.name

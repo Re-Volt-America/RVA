@@ -22,11 +22,18 @@
 #
 #   * A block for anything more specific. It receives a TrophyContext (see
 #     app/services/trophy_context.rb) exposing helpers such as
-#     won_session_with_car?, won_race_at_track?, won_ranking?, session_win_count.
+#     won_session_with_car?, won_race_at_track?, ranking_win_count, session_win_count.
 #     Add more helpers there as you invent new kinds of trophies.
 #
-#         Trophy.define :raton_altista, :icon => 'fa-mouse', :tier => :gold do |ctx|
-#           ctx.won_session_with_car?('Mouse')
+#         Trophy.define :spray_em_all, :icon => 'fa-spray-can', :tier => :gold do |ctx|
+#           ctx.won_session_with_car?('Pest Control')
+#         end
+#
+# Trophies players can earn again and again can have ranks (bronze, silver, gold).
+# Add :ranks with the count needed for each one, and return the count in the block:
+#
+#         Trophy.define :perfectionist, :icon => 'fa-star', :tier => :gold, :ranks => [1, 6, 15] do |ctx|
+#           ctx.perfect_session_count
 #         end
 #
 # Icons are Font Awesome 5 classes (the site loads FA 5.13), e.g. 'fa-trophy'.
@@ -87,20 +94,26 @@ Rails.application.config.to_prepare do
                 :icon => 'fa-coins', :tier => :gold,
                 :stat => :obtained_points, :at_least => 100000
 
-  Trophy.define :perfectionist, :icon => 'fa-star', :tier => :gold do |ctx|
-    ctx.perfect_session?
+  Trophy.define :perfectionist,
+                :icon => 'fa-star', :tier => :gold,
+                :ranks => [1, 6, 15] do |ctx|
+    ctx.perfect_session_count
   end
 
   Trophy.define :sharpshooter, :icon => 'fa-bullseye', :tier => :platinum do |ctx|
     (ctx.stat(:session_count) || 0) >= 20 && (ctx.stat(:session_win_rate) || 0) >= 0.5
   end
 
-  Trophy.define :hat_trick, :icon => 'fa-hat-wizard', :tier => :gold do |ctx|
-    ctx.max_consecutive_session_wins >= 3
+  Trophy.define :hat_trick,
+                :icon => 'fa-hat-wizard', :tier => :gold,
+                :ranks => [1, 10, 25] do |ctx|
+    ctx.win_streak_count(3)
   end
 
-  Trophy.define :raton_altista, :icon => 'fa-mouse', :tier => :gold do |ctx|
-    ctx.won_session_with_car?('Mouse')
+  Trophy.define :raton_altista,
+                :icon => 'fa-mouse', :tier => :gold,
+                :ranks => [1, 4, 12] do |ctx|
+    ctx.won_sessions_with_car_count('Mouse')
   end
 
   Trophy.define :spray_em_all, :icon => 'fa-spray-can', :tier => :gold do |ctx|
@@ -115,24 +128,32 @@ Rails.application.config.to_prepare do
     ctx.distinct_cars_in_won_sessions_count >= 15
   end
 
-  Trophy.define :mr_worldwide, :icon => 'fa-globe', :tier => :gold do |ctx|
-    ctx.distinct_tracks_won_count >= 50
+  Trophy.define :mr_worldwide,
+                :icon => 'fa-globe', :tier => :gold,
+                :ranks => [25, 50, 75], :count_suffix => '' do |ctx|
+    ctx.distinct_tracks_won_count
   end
 
   Trophy.define :living_legend, :icon => 'fa-calendar-check', :tier => :platinum do |ctx|
     ctx.participated_in_all_seasons?
   end
 
-  Trophy.define :giant_slayer, :icon => 'fa-dragon', :tier => :gold do |ctx|
-    ctx.beat_top_player_with_lesser_car?(5)
+  Trophy.define :giant_slayer,
+                :icon => 'fa-dragon', :tier => :gold,
+                :ranks => [1, 10, 25] do |ctx|
+    ctx.giant_slayer_session_count(5)
   end
 
-  Trophy.define :going_nuclear, :icon => 'fa-radiation', :tier => :gold do |ctx|
-    ctx.beat_user_in_session?('NUC')
+  Trophy.define :going_nuclear,
+                :icon => 'fa-radiation', :tier => :gold,
+                :ranks => [1, 10, 25] do |ctx|
+    ctx.sessions_ahead_of_user_count('NUC')
   end
 
-  Trophy.define :beat_the_admin, :icon => 'fa-user-shield', :tier => :gold do |ctx|
-    ctx.beat_user_in_session?('BGM')
+  Trophy.define :beat_the_admin,
+                :icon => 'fa-user-shield', :tier => :gold,
+                :ranks => [1, 10, 25] do |ctx|
+    ctx.sessions_ahead_of_user_count('BGM')
   end
 
   Trophy.define :enduro, :icon => 'fa-stopwatch', :tier => :bronze do |ctx|
@@ -143,8 +164,10 @@ Rails.application.config.to_prepare do
     ctx.finished_last_in_a_race?
   end
 
-  Trophy.define :ranking_champion, :icon => 'fa-trophy', :tier => :platinum do |ctx|
-    ctx.won_ranking?
+  Trophy.define :ranking_champion,
+                :icon => 'fa-trophy', :tier => :platinum,
+                :ranks => [1, 10, 25] do |ctx|
+    ctx.ranking_win_count
   end
 
   # -- Manual trophies (granted by an admin only, never auto-awarded) ----------
