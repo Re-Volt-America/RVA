@@ -900,6 +900,7 @@ en-GB:
       empty: "No trophies yet."
       awarded-on: "Awarded %{date}"
       unknown: "Unknown trophy"
+      rank: "Rank %{number}"
       season-participant: "Compete in %{name}"
       items:
         first_win:
@@ -958,7 +959,7 @@ en-GB:
           description: "Win sessions driving 15 different cars"
         mr_worldwide:
           name: "Mr. Worldwide"
-          description: "Win a race on 50 different tracks"
+          description: "Win a race on %{number} different tracks"
         living_legend:
           name: "Living Legend"
           description: "Take part in every season ever held"
@@ -1012,6 +1013,7 @@ en-GB:
     view-all: "View all notifications"
     mark-all-read: "Mark all as read"
     trophy-earned: "You earned a trophy: %{name}"
+    trophy-rank-up: "%{name} is now Rank %{rank}"
   #Tournaments page
   tournaments:
     meta:
