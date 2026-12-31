@@ -7,7 +7,7 @@ module Admin
       @season = resolve_season
 
       @season_stats_filters = season_stats_filter_params(:default_category => SYS::CATEGORY::ROOKIE)
-      @season_car_category_options = SYS::CATEGORY::RVGL_NUMBERS_MAP.map { |name, value| [name.to_s, value] }
+      @season_car_category_options = CAR_CLASS_FILTERS.map { |name, value| [name.to_s, value] }
       @season_cars_by_name = season_cars_by_name(@season)
       @season_car_usage = @season.nil? ? {} : build_season_car_usage(@season, @season_stats_filters)
     end

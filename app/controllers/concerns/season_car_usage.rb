@@ -7,6 +7,9 @@
 module SeasonCarUsage
   extend ActiveSupport::Concern
 
+  # The classes in the car class filter. clockwork is hidden
+  CAR_CLASS_FILTERS = SYS::CATEGORY::RVGL_NUMBERS_MAP.except(:Clockwork).freeze
+
   private
 
   # Returns an ordered { car_name => times_used } hash for the given season,
@@ -133,7 +136,7 @@ module SeasonCarUsage
     return nil if category_param.blank?
 
     category = Integer(category_param)
-    SYS::CATEGORY::RVGL_NUMBERS_MAP.values.include?(category) ? category : nil
+    CAR_CLASS_FILTERS.values.include?(category) ? category : nil
   rescue ArgumentError, TypeError
     nil
   end

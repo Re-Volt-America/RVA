@@ -39,7 +39,7 @@ class SeasonsController < ApplicationController
 
     @seasons = Season.all.reverse
     @season_stats_filters = season_stats_filter_params(:default_category => SYS::CATEGORY::ROOKIE)
-    @season_car_category_options = SYS::CATEGORY::RVGL_NUMBERS_MAP.values.map { |value| [localized_category_name(value), value] }
+    @season_car_category_options = CAR_CLASS_FILTERS.values.map { |value| [localized_category_name(value), value] }
     @season_cars_by_name = season_cars_by_name(@season)
     @season_car_usage = cached_season_car_usage(@season, @season_stats_filters)
   end

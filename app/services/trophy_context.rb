@@ -281,7 +281,7 @@ class TrophyContext
   end
 
   # Cached once for the whole run: a {ranking_id => season_id} map, and how many
-  # *concluded* rankings each username has won. Built from a single aggregation
+  # concluded rankings each username has won. Built from a single aggregation
   # plus one pass over rankings/seasons, so evaluating ranking_win_count and season
   # participation never issues a per-user ranking query.
   def ranking_data
