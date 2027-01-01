@@ -242,7 +242,7 @@ GEM
       net-protocol
     net-ssh (7.3.9)
       logger
-    nio4r (2.7.5)
+    nio4r (2.8.1)
     nokogiri (1.19.7-x64-mingw-ucrt)
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-darwin)
@@ -273,7 +273,7 @@ GEM
     prism (2.1.0-x86_64-darwin)
     prism (2.1.0-x86_64-linux-gnu)
     public_suffix (7.1.0)
-    puma (7.2.1)
+    puma (7.2.3)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
